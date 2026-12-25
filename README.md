@@ -1,5 +1,7 @@
 # A Spin-One Test for Positivity of Repaired AdS₃ Poincaré Densities
 
+**Zenodo Preprint:** DOI [10.5281/zenodo.25632013](https://doi.org/10.5281/zenodo.25632013) — [Zenodo Record 25632013](https://zenodo.org/record/25632013)
+
 **Author:** Yitzchak Shmalo (Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem; work done while in research partnership with Axia / BRAG Research Partnership)
 
 ## Overview
