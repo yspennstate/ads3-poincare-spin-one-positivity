@@ -1,0 +1,557 @@
+\pdfgentounicode=1
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,longtable}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={A spin-one test for positivity of repaired AdS3 Poincare densities},
+  pdfauthor={Yitzchak Shmalo}
+}
+\usepackage[capitalise,nameinlink]{cleveref}
+\emergencystretch=2em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ReP}{\operatorname{Re}}
+\newcommand{\ImP}{\operatorname{Im}}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\title{A spin-one test for positivity of repaired\\ \texorpdfstring{$\mathrm{AdS}_3$}{AdS3} Poincar\'e densities}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\pagestyle{plain}
+
+\begin{abstract}
+We resolve the exact all-spin sign problem for regularized Maloney--Witten--Keller $\mathrm{AdS}_3$ Poincar\'e densities repaired by spinning or scalar Virasoro primaries at arbitrary reduced central charge $X=(c-1)/24$. We prove an effective Kloosterman-zeta continuation $|Z_{j,k}(1/2)|\le 4096\sqrt{|jk|}\,\sigma_{-1}(\gcd(|j|,|k|))$ via a uniform Banach contraction on the fundamental domain. For any single parity-symmetric spinning pair of unit multiplicity, positivity of the entire continuous spectrum is equivalent to the spin-one edge test $F_1(0)\ge 0$ across all $X>J$; without bosons, spin two uniquely maximizes the twist gap for every $X>2$, detaching from $p_2=2$ at $X_c\simeq 7.75577135$. For the scalar repair at $A=X/4$, two is the least integer multiplicity for all $X\ge 1$, with a unique interior minimum $n_*(X_{\min})\simeq 1.144390$. We optimize the primary dimension gap, classify two-pair spectra and isolated exceptions, map odd-spin switching, skipping, and triple-tie boundaries, and determine sharp finite energy-bin cutoffs.
+\end{abstract}
+
+\noindent\textbf{2020 Mathematics Subject Classification:} Primary 81T40; Secondary 11F30, 11L05, 83E50, 30B40.\\
+\textbf{Keywords:} $\mathrm{AdS}_3$ gravity, Maloney--Witten--Keller Poincar\'e series, Kloosterman zeta function, modular bootstrap, twist gap, spectral positivity.
+
+\section{Introduction, regularized Poincar\'e densities, and main results}\label{sec:intro}
+
+\subsection{Regularized MWK density and arithmetic inputs}\label{sec:model}
+Put \leavevmode\phantomsection\label{nt:XABH}$X:=(c-1)/24>1$, $A:=X/4$, $B:=(X-1)/4$, and $H:=A+\sqrt{X}/4$. We work with the regularized Maloney--Witten--Keller (MWK) genus-one primary density in the conventions of~\cite{BCM20,CLM26}, defined directly as a convergent series so that the spectral sign problem is self-contained and independent of any path-integral assumption. Write \leavevmode\phantomsection\label{nt:jt}$j:=|h-\bar h|\in\Z_{\ge 0}$ for the output spin and $t_{\mathrm{tw}}:=\min(h,\bar h)-X\ge 0$ for the shifted continuous twist; by reflection symmetry we take $h\ge\bar h$. A seed row $(q,r;w_{\mathrm{row}})$ denotes multiplicity weight $w_{\mathrm{row}}$ on left and right polarities $q:=X-h_{\mathrm{seed}}$ and $r:=X-\bar h_{\mathrm{seed}}$, with input spin $r-q\in\Z$. The Virasoro vacuum block consists of the four rows
+\[
+(X,X;1),\qquad (X-1,X-1;1),\qquad (X,X-1;-1),\qquad (X-1,X;-1),
+\]
+implementing the vacuum null-state subtraction. We repair the nonvacuum continuous measure by appending either one parity-symmetric unit pair $(p,p-J;1),(p-J,p;1)$ of integer spin $J$ and polarity $1\le J\le p<X$, two such unit pairs, or a scalar $(A,A;n_{\mathrm{sc}})$ of real multiplicity $n_{\mathrm{sc}}\ge 0$ (together with compensating self-dual boson copies where noted).
+
+For modulus $s\ge 1$ and integers $j,k$, define the \leavevmode\phantomsection\label{nt:kloo}Kloosterman sum
+\[
+S(j,k;s) := \sum_{\substack{d\bmod s\\(d,s)=1}}\exp\bigl(2\pi i(jd+kd^{-1})/s\bigr)\quad (s>1),\qquad S(j,k;1):=1
+\]
+(real by pairing $d$ with $-d$, obeying $|S(j,k;s)|\le s$). Let $Z_{j,k}(z):=\sum_{s\ge 1}S(j,k;s)s^{-2z}$ ($\ReP z>1$), and denote its analytically continued central value at $z=1/2$ (proved regular in \cref{thm:continuation}) by $Z_{j,k}:=Z_{j,k}(1/2)$ for $jk\neq 0$. Put $R_0:=0$ and $R_j:=\sum_{r\neq q}w_{\mathrm{row}}Z_{j,r-q}$ for $j>0$. Setting $C_q(u):=\cosh(4\pi\sqrt{q u})$ and $f_q(u):=C_q(u)-1$, the induced nonvacuum primary density per $dt_{\mathrm{tw}}$ for $t_{\mathrm{tw}}>0$ is $2F_j(t_{\mathrm{tw}})/\sqrt{t_{\mathrm{tw}}(t_{\mathrm{tw}}+j)}$, where the \leavevmode\phantomsection\label{nt:Fj}normalized numerator is
+\begin{equation}\label{eq:Fj_def}
+F_j(t_{\mathrm{tw}}) := R_j + \sum_{s\ge 1}\sum_{(q,r;w_{\mathrm{row}})}\frac{w_{\mathrm{row}}S(j,r-q;s)}{s}\Bigl[C_{q/s^2}(j+t_{\mathrm{tw}})C_{r/s^2}(t_{\mathrm{tw}})-1\Bigr].
+\end{equation}
+The scalar threshold atom of an input spin $k$ has coefficient $-1$ if $k=0$ and $2d(|k|)$ if $k\neq 0$, where $d(m)$ counts the positive divisors of $m$. Thus the net scalar atom before bosons is $-6+4d(J)$ for a single unit pair (already $\ge +2$ for $J\ge 2$; equal to $-2$ for $J=1$, canceled by two self-dual bosons~\cite{KM14}) and $-6-n_{\mathrm{sc}}$ for a scalar of multiplicity $n_{\mathrm{sc}}$ (canceled by $6+n_{\mathrm{sc}}$ self-dual bosons, which contribute only nonnegative discrete atoms and zero continuous density). These are genus-one spectral sign theorems for the specified modular sums; a continuum remains, and no claim of compactness, higher-genus consistency, or a universal CFT gap bound is made.
+
+\subsection{Main theorems}\label{sec:mainthms}
+All $21$ mathematical theorems below are proved unconditionally from first principles.
+
+\begin{theorem}[Single-pair spin-one test and large-charge twist gap]\label{thm:single_large}
+For every real $X\ge 36$, simultaneously for every allowed integer $J$ and real $p$ with $1\le J\le p<X$, the entire induced continuous spectrum~\eqref{eq:Fj_def} is nonnegative if and only if
+\begin{equation}\label{eq:spin1_test}
+F_1(0;p,J) \ge 0.
+\end{equation}
+More generally,~\eqref{eq:spin1_test} holds with any fixed constants satisfying $R_0=0$ and $|R_j|\le e^{\pi\sqrt{X}}\sqrt{j}$ ($j\ge 1$); for $J=1$ the modular constants cancel algebraically ($R_j\equiv 0$). The feasible interval is $[p_J,X)$, where $p_J=J$ if~\eqref{eq:spin1_test} holds at $p=J$ and otherwise $p_J\in(J,H)$ is the unique edge zero. For fixed $J$,
+\begin{equation}\label{eq:pJ_asymp}
+p_J = A + \frac{J}{2} - \frac{1}{8} - \frac{2\pi}{\sqrt{X}}\left(\frac{J^2}{4}-\frac{1}{64}\right) + O_J(X^{-1}).
+\end{equation}
+In particular, among single pairs with no auxiliary bosons, $J=2$ uniquely maximizes the primary twist gap $2X-2p_2$ for every $X\ge 36$, with $A+1/32<p_2<A+7/8$.
+\end{theorem}
+
+\begin{theorem}[Large-charge primary dimension gap]\label{thm:dim_large}
+\leavevmode\phantomsection\label{nt:PX}Define $P=P(X)>0$ uniquely by $C_P(1)=C_A(1)+C_B(1)-1$ (so $P=A+\frac{\log 2}{4\pi}\sqrt{X}+O(1)$). Among all single pairs of \cref{thm:single_large} at $X\ge 36$, the greatest primary dimension gap is
+\[
+2X - P - \dist(P,\Z) + O\bigl(\sqrt{X}\,e^{-2\sqrt{X}}\bigr),
+\]
+attained by testing only $J\in\{\lfloor P\rfloor,\lceil P\rceil\}$ and maximizing $2X-2p_J+J$.
+\end{theorem}
+
+\begin{theorem}[Large-charge scalar multiplicity threshold]\label{thm:scalar_large}
+Append a scalar $(A,A;n_{\mathrm{sc}})$ with $n_{\mathrm{sc}}\ge 0$ and $6+n_{\mathrm{sc}}$ self-dual bosons. For every real $X\ge 36$, all-spin positivity is equivalent to $n_{\mathrm{sc}}\ge n_*(X)$, where $F_1(0;n_*(X))=0$ and
+\begin{equation}\label{eq:nstar_asymp}
+n_*(X) = 1 + \frac{C_B(1)-1}{C_A(1)-1} + O\bigl(e^{-2\pi\sqrt{X}/3}\bigr) = 2 - \frac{\pi}{\sqrt{X}} + O(X^{-1}).
+\end{equation}
+Hence two is the least integer multiplicity resolving~\cite[eq.~(6.16)]{BOSW19} at large $c$, and every fixed $1<n_{\mathrm{sc}}<2$ eventually fails.
+\end{theorem}
+
+\begin{theorem}[Finite energy-bin zero at unshifted polarity]\label{thm:bin_zero}
+Fix integer $J\ge 1$ and $d_{\mathrm{sh}}<J/2-1/8$, and set $p=A+d_{\mathrm{sh}}$. For sufficiently large $X$, the integrated continuous mass of the $j=1$ bin $0<2t_{\mathrm{tw}}\le w_{\mathrm{bin}}$ (fractional width $w_{\mathrm{bin}}$ relative to edge $1$) has a unique positive zero
+\begin{equation}\label{eq:w0_asymp}
+w_0 = \frac{3(4J-1-8d_{\mathrm{sh}})}{8\pi^2}\,e^{-2\pi\sqrt{X}}\bigl[1+O_{J,d_{\mathrm{sh}}}(X^{-1/2})\bigr],
+\end{equation}
+negative for $0<w_{\mathrm{bin}}<w_0$ and positive for $w_{\mathrm{bin}}>w_0$.
+\end{theorem}
+
+\begin{theorem}[Effective Kloosterman-zeta continuation and explicit bound]\label{thm:continuation}
+For every pair of nonzero signed integers $j,k$, the Kloosterman zeta function $Z_{j,k}(z)$ continues holomorphically along $[1/2,11/10]$ (including both endpoints) and satisfies
+\begin{equation}\label{eq:Z_bound}
+|Z_{j,k}(1/2)| \le 4096\sqrt{|jk|}\,\sigma_{-1}\bigl(\gcd(|j|,|k|)\bigr),\qquad
+\sigma_{-1}(m) := \sum_{d\mid m}\frac{1}{d}.
+\end{equation}
+Moreover, the modular seed sums admit regular continuations to $z=1/2$ for all polar inputs, yielding~\eqref{eq:Fj_def} and the stated scalar atoms.
+\end{theorem}
+
+\begin{theorem}[Spin-two twist-gap optimality and corner at finite central charge]\label{thm:spin2_finite}
+For every real $X>2$, among single pairs with no auxiliary bosons, $J=2$ uniquely maximizes the primary twist gap, and positivity is equivalent to~\eqref{eq:spin1_test}. There is a unique detachment charge $X_c\in(15/2,8)$ solving $F_1(0;2,2)=0$: $p_2(X)=2$ for $2<X\le X_c$ and $p_2(X)\in(2,X)$ is the unique edge zero for $X>X_c$ (with positive right derivative at $X_c$). No boson-free pair is admissible for $X\le 2$.
+\end{theorem}
+
+\begin{theorem}[Sequence of finite-charge detachment crossings]\label{thm:crossings}
+With the modular constants of~\eqref{eq:Fj_def}, the spin-one criteria of \cref{thm:single_large,thm:scalar_large} hold already for $X\ge 15/2$, and~\eqref{eq:spin1_test} holds for every integer $J\ge 2$ and every $X>J$. There is a strictly increasing sequence $X_{c,J}$ ($X_{c,2}=X_c$) such that $p_J(X)=J$ for $J<X\le X_{c,J}$ and $p_J$ increases strictly with positive right derivative above $X_{c,J}$, obeying
+\begin{equation}\label{eq:XcJ_asymp}
+4J - 2\sqrt{J} < X_{c,J} < 4J,\qquad
+X_{c,J} = 4J - \frac{2\log 2}{\pi}\sqrt{J} + \frac{1}{2} + \frac{(\log 2)^2}{4\pi^2} + O(J^{-1/2}).
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[Scalar threshold down to $X\ge 1$ and unique interior minimum]\label{thm:scalar_all}
+For every real $X\ge 1$, the scalar repair of \cref{thm:scalar_large} passes if and only if $n_{\mathrm{sc}}\ge n_*(X)$, where $F_1(0;n_*(X))=0$, $1.118<n_*(X)<2$, and every output spin $j\ge 2$ is strictly positive at equality. Consequently two is the least integer multiplicity for all $X\ge 1$. Moreover, $n_*$ attains a unique minimum $n_{\min}:=n_*(X_{\min})$ strictly inside $(1,\infty)$, decreasing strictly before $X_{\min}$ and increasing strictly thereafter; thus passing charges at fixed $n_{\mathrm{sc}}\in(n_{\min},n_*(1))$ form a closed bounded interval strictly inside $(1,\infty)$, whereas $n_{\mathrm{sc}}\in[n_*(1),2)$ passes on a bounded interval starting at $1$.
+\end{theorem}
+
+\begin{theorem}[Unit spin-one pair down to $X>1$]\label{thm:spin1_all}
+With two compensating self-dual bosons, the unit pair $J=1$ passes if and only if~\eqref{eq:spin1_test} holds for every $X>1$. There is a unique detachment $X_{c,1}\in(3.6,4)$ such that $p_1(X)=1$ for $1<X\le X_{c,1}$ and $p_1(X)\in(1,X)$ increases strictly above $X_{c,1}$ with positive right derivative at $X_{c,1}$.
+\end{theorem}
+
+\begin{theorem}[Exact dimension-gap optimization and failure of nearest rounding]\label{thm:dim_all}
+Let $X>1$, taking two bosons for $J=1$ and none for $J\ge 2$, with dimension cost $D_J:=2p_J-J$. For each integer $J\ge 1$, set \leavevmode\phantomsection\label{nt:YJ}$h_{\mathrm{mid}}:=J+1/2$; there is a unique switch $Y_J>J+1$ solving $F_1(0;h_{\mathrm{mid}},J)=0$, satisfying
+\begin{equation}\label{eq:YJ_bracket}
+X_{c,J} < Y_J < X_{c,J+1},\qquad J+\tfrac{1}{4} < P(Y_J) < J+\tfrac{1}{2}.
+\end{equation}
+Setting $Y_0:=1$, spin $J$ uniquely maximizes the primary dimension gap on $(Y_{J-1},Y_J)$, tying $J+1$ at $Y_J$ (for the boson-free optimum, start at $X>2$ with $J=2$). Because $P(Y_J)<J+1/2$, nearest-integer rounding of $P(X)$ chooses the wrong spin throughout every open interval $(Y_J,P^{-1}(J+1/2))$ up to arbitrarily large $X$. As $J\to\infty$ with $X_0:=P^{-1}(h_{\mathrm{mid}})$, $x_0:=2\pi\sqrt{X_0}$, and $x_0':=2\pi\sqrt{X_0-1}$,
+\begin{equation}\label{eq:YJ_parity}
+\begin{aligned}
+C'_{h_{\mathrm{mid}}}(1)\bigl[h_{\mathrm{mid}}-P(Y_J)\bigr] &= \cosh(2x_0/3)-1 + \tfrac{1}{2}\bigl[\cosh(x_0/2)-\cosh(x_0'/2)\bigr] \\
+&\quad + \tfrac{(-1)^J}{2}f_{h_{\mathrm{mid}}/4}(1) + O\bigl(e^{2z_{h_{\mathrm{mid}}}/5}\bigr),
+\end{aligned}
+\end{equation}
+exhibiting both the leading modulus-$3$ bias $h_{\mathrm{mid}}-P(Y_J)\sim 2^{-2/3}(2\pi)^{-1}\sqrt{h_{\mathrm{mid}}}\,e^{-4\pi\sqrt{h_{\mathrm{mid}}}/3}$ and the signed $(-1)^J/2$ parity oscillation.
+\end{theorem}
+
+\begin{theorem}[Optimal two-pair dimension gap with distinct spins]\label{thm:two_distinct}
+Consider two unit pairs of distinct integer spins $m_{\mathrm{sp}}>k_{\mathrm{sp}}\ge 1$ and polarities $m_{\mathrm{sp}}\le p<X$, $k_{\mathrm{sp}}\le q_{\mathrm{p}}<X$ (no bosons), with cost $D_{\mathrm{two}}:=\max(2p-m_{\mathrm{sp}},2q_{\mathrm{p}}-k_{\mathrm{sp}})$. Admissible solutions exist iff $X>2$. Let \leavevmode\phantomsection\label{nt:EmTW}$E_{m_{\mathrm{sp}}}(X,p)$ be the $j=1$ edge of the adjacent pairs $(m_{\mathrm{sp}},p)$ and $(m_{\mathrm{sp}}-1,p-1/2)$, and let $T_{m_{\mathrm{sp}}},W_{m_{\mathrm{sp}}}$ be the unique zeros of $E_{m_{\mathrm{sp}}}(X,m_{\mathrm{sp}})$ and $E_{m_{\mathrm{sp}}}(X,m_{\mathrm{sp}}+1/2)$ (with $W_1:=2$). Then $4m_{\mathrm{sp}}-1/2<T_{m_{\mathrm{sp}}}<4m_{\mathrm{sp}}-0.08$, $4m_{\mathrm{sp}}+3/2<W_{m_{\mathrm{sp}}}<4m_{\mathrm{sp}}+1.92$, and on $(W_{m_{\mathrm{sp}}-1},W_{m_{\mathrm{sp}}}]$ the exact minimum cost is $D_*(X)=m_{\mathrm{sp}}$ for $X\le T_{m_{\mathrm{sp}}}$ and $2p-m_{\mathrm{sp}}$ (solving $E_{m_{\mathrm{sp}}}(X,p)=0$) for $X>T_{m_{\mathrm{sp}}}$, with $(L_{\mathrm{tr}},r_{\mathrm{tr}})=(T_{m_{\mathrm{sp}}},m_{\mathrm{sp}}),(W_{m_{\mathrm{sp}}},m_{\mathrm{sp}}+1/2)$ obeying
+\begin{equation}\label{eq:TW_asymp}
+L_{\mathrm{tr}} = 4r_{\mathrm{tr}} - \frac{1}{2} + \frac{3\pi}{16\sqrt{r_{\mathrm{tr}}}} + O(r_{\mathrm{tr}}^{-1}).
+\end{equation}
+At the optimal cost, positivity is equivalent to $F_1(0)\ge 0$ (unique up to exchange on rising branches, classifying all ties on plateaus).
+\end{theorem}
+
+\begin{theorem}[Distinct weights at the same spin and non-attainment]\label{thm:two_same}
+If two distinct polarities at the same positive spin are permitted for $X>1$, the supremum primary dimension gap is $2X-D_0$ where $D_0:=A+\dist(A,\Z_{\ge 1})$. It is attained iff either a closest positive integer lies strictly below $A$, or a closest positive integer $m_{\mathrm{sp}}\ge 2$ lies strictly above $A$ and $X\le T_{m_{\mathrm{sp}}}$; in particular, at every integer $A\in\Z_{\ge 1}$ the supremum is unattained.
+\end{theorem}
+
+\begin{theorem}[No fixed finite spin cutoff away from the optimum]\label{thm:no_cutoff}
+Fix any $X>8$ and distinct positive spins $k_{\mathrm{sp}}<m_{\mathrm{sp}}<A$, and assign both pairs polarity $A-\epsilon_{\mathrm{sh}}$ ($0<\epsilon_{\mathrm{sh}}<A-m_{\mathrm{sp}}$). Every sufficiently large odd integer occurs as the first negative output spin for some such $\epsilon_{\mathrm{sh}}$. Writing \leavevmode\phantomsection\label{nt:kapL}$L_2:=\log 2$, $\kappa:=4\pi(\sqrt{A}-\sqrt{B})$, and $b_j:=\sqrt{j}$, the $j$-th odd edge has a unique zero
+\begin{equation}\label{eq:eps_j_asymp}
+\epsilon_j = \epsilon_j^{(0)} - \frac{\sqrt{A}}{2\pi b_j}e^{-\kappa b_j}\bigl(1+O_X(1/b_j)\bigr),\qquad
+\epsilon_j^{(0)} := \frac{\sqrt{A}\,L_2}{2\pi b_j} - \frac{L_2^2}{16\pi^2 b_j^2},
+\end{equation}
+with $\epsilon_{\mathrm{sh}}=\epsilon_j^{(0)}$ realizing first failure at $j$ (for $X=16,k_{\mathrm{sp}}=1,m_{\mathrm{sp}}=2$, explicitly for every odd $j\ge 19$, while failing at $15$ for target $17$) and $j_{\mathrm{first}}(\epsilon_{\mathrm{sh}})\sim A L_2^2/(4\pi^2\epsilon_{\mathrm{sh}}^2)$.
+\end{theorem}
+
+\begin{theorem}[Single exceptional odd spin despite strict leading surplus]\label{thm:isolated}
+Fix any $X>9$, spin $1$ at polarity $p$, and spin $2$ at polarity $q_{\mathrm{p}}$. For every sufficiently large odd integer $N_{\mathrm{exc}}$, there exist $A<p<X$ and $2<q_{\mathrm{p}}<B$ for which output $N_{\mathrm{exc}}$ has strictly negative edge while every other positive output spin has strictly positive edge (and positive scalar atom $+6$).
+\end{theorem}
+
+\begin{theorem}[Complete odd-spin switching boundary for spins $1$ and $2$]\label{thm:boundary}
+Fix $X>9$, spin $1$ at $p$, and spin $2$ at $q_{\mathrm{p}}\in[2,B]$ (no bosons). Set \leavevmode\phantomsection\label{nt:xyPhi}$a_v:=4\pi\sqrt{v}$, $d_{\mathrm{sp}}:=a_B-a_{A-1}>0$, $\lambda_{\mathrm{sp}}:=d_{\mathrm{sp}}+\kappa$, $x_{\mathrm{b}}:=a_p-a_A$, $y_{\mathrm{b}}:=a_B-a_{q_{\mathrm{p}}}\in[0,Y_{\mathrm{b}}]$ ($Y_{\mathrm{b}}:=a_B-a_2$). Full positivity is equivalent to $x_{\mathrm{b}}\ge\Phi_{\mathrm{b}}(y_{\mathrm{b}})$, where $\Phi_{\mathrm{b}}$ is continuous, strictly increasing, $\Phi_{\mathrm{b}}(0)=0$, and consists on $(0,Y_{\mathrm{b}}]$ of smooth single-spin arcs meeting transversely at consecutive odd switches $(x_j,y_j)$ with no skips or returns, accumulating solely at $0$. Any candidate is certified by at most three consecutive odd spins. Setting $h_{\mathrm{b}}(b):=e^{-d_{\mathrm{sp}}b}/b$ and $c_j:=\sqrt{j+2}$, for some $\gamma_{\mathrm{b}}>0$,
+\begin{equation}\label{eq:switch_asymp}
+\hat x_j := \frac{h_{\mathrm{b}}(b_j)-h_{\mathrm{b}}(c_j)}{e^{\kappa c_j}-e^{\kappa b_j}},\qquad
+\hat y_j := h_{\mathrm{b}}(b_j)+e^{\kappa b_j}\hat x_j,\qquad
+\frac{x_j}{\hat x_j},\ \frac{y_j}{\hat y_j} = 1 + O_X\bigl(e^{-\gamma_{\mathrm{b}} b_j}\bigr),
+\end{equation}
+yielding the singular boundary shape $\Phi_{\mathrm{b}}(y_{\mathrm{b}})\sim\frac{d_{\mathrm{sp}}}{\kappa}\bigl(\frac{\kappa}{\lambda_{\mathrm{sp}}}\bigr)^{\lambda_{\mathrm{sp}}/d_{\mathrm{sp}}}y_{\mathrm{b}}^{\lambda_{\mathrm{sp}}/d_{\mathrm{sp}}}\bigl(\frac{\log(1/y_{\mathrm{b}})}{d_{\mathrm{sp}}}\bigr)^{\kappa/d_{\mathrm{sp}}}$ as $y_{\mathrm{b}}\downarrow 0$, and at $q_{\mathrm{p}}=2$ as $X\downarrow 9$ the smallest binding spin diverges as $\sqrt{j}\sim d_{\mathrm{sp}}^{-1}[\log(1/Y_{\mathrm{b}})-\log\log(1/Y_{\mathrm{b}})]$.
+\end{theorem}
+
+\begin{theorem}[Arithmetic-to-smooth transition in the switch correction]\label{thm:transition}
+At the switches of \cref{thm:boundary}, set \leavevmode\phantomsection\label{nt:Xdag}$\Gamma_{\mathrm{ar}}:=a_{A-1}-a_X/3$ and $\sigma_j\in\{1,-1,0\}$ according to $j\equiv 0,1,2\pmod 3$. There is a unique charge $X_\dagger\in(11,12)$ ($X_\dagger=(6066+\sqrt{6066^2-4\cdot 385\cdot 135^2})/770\simeq 11.715108$) where $\Gamma_{\mathrm{ar}}=d_{\mathrm{sp}}$, and as odd $j\to\infty$,
+\begin{equation}\label{eq:Xdag_trans}
+\frac{x_j}{\hat x_j} - 1 \sim
+\begin{cases}
+(\sigma_j-\sigma_{j+2})\,b_j e^{-\Gamma_{\mathrm{ar}} b_j}/d_{\mathrm{sp}}, & 9<X\le X_\dagger,\\
+-\lambda_{\mathrm{sp}}^2 e^{-d_{\mathrm{sp}} b_j}/(2\kappa^2 d_{\mathrm{sp}} b_j), & X>X_\dagger,
+\end{cases}
+\end{equation}
+so the correction cycles in sign modulo $6$ up to and including $X_\dagger$ and is eventually strictly negative above $X_\dagger$.
+\end{theorem}
+
+\begin{theorem}[Sharp worst-case cutoff under common fractional binning]\label{thm:common_bin}
+In the strip $p\ge A$, $2\le q_{\mathrm{p}}\le B$ of \cref{thm:boundary}, integrating the continuous density over $0<2t_{\mathrm{tw}}\le j w_{\mathrm{bin}}$ at a common fractional width $w_{\mathrm{bin}}>0$ leaves only finitely many spins able to fail uniformly in $(p,q_{\mathrm{p}})$. For large odd $j$, the worst-case width ensuring passage at spin $j$ is
+\begin{equation}\label{eq:wj_bin}
+w_j = \frac{3}{4\pi^2 j}\exp\bigl[-(a_X-a_B)\sqrt{j}\bigr]\bigl(1+O_X(e^{-\eta_{\mathrm{b}}\sqrt{j}})\bigr),
+\end{equation}
+making the maximum failing spin asymptotic to $\log^2(1/w_{\mathrm{bin}})/(a_X-a_B)^2$. At $X=16$, for every $w_{\mathrm{bin}}\ge 6\times 10^{-18}$, only the $j=1$ bin needs testing (over all admissible $p,q_{\mathrm{p}}$).
+\end{theorem}
+
+\begin{theorem}[Reversed spin assignment and onset of boundary skips]\label{thm:reversed_gen}
+Assign spin $2$ to $p$ and spin $1$ to $q_{\mathrm{p}}\in[1,B]$ for $X>9$, with $D_{\mathrm{rev}}:=B-1$ and $d_*:=a_B-a_{D_{\mathrm{rev}}}$. There is a unique $X_0\in(9.01,9.04)$ where $F_1(0;A,B)=0$, and positivity is equivalent to $x_{\mathrm{b}}\ge\Psi_X(y_{\mathrm{b}})$ with continuous strictly increasing $\Psi_X$: for $9<X\le X_0$, spin $1$ alone determines $\Psi_X$ on the entire strip; for $X>X_0$, $\Psi_X(0)=0$, binding spins increase without returns as $y_{\mathrm{b}}\downarrow 0$ (possibly skipping spins), and eventually every consecutive odd spin binds obeying~\eqref{eq:switch_asymp} with $d_*$ in place of $d_{\mathrm{sp}}$.
+\end{theorem}
+
+\begin{theorem}[Disconnected baseline failures and exact count as $X\downarrow 9$]\label{thm:rev_counts}
+At the reversed baseline $(p,q_{\mathrm{p}})=(A,B)$ with $\epsilon_9:=X-9>0$ and $\alpha_9:=5\pi/18$, the odd output spins that fail for some $X>9$ are precisely $j\equiv 1\pmod{12}$ (with $r_j=\pi,c_j=1$) and $j\equiv 7\pmod{12}$ with $j\bmod 5\in\{1,2,4\}$ (with $r_j=8\pi/5$ and $c_j=(5+\sqrt{5})/10,1/\sqrt{5},(5-\sqrt{5})/10$). Every other positive spin passes strictly. Each listed $j$ fails precisely for $0<\epsilon_9<\epsilon_{9,j}$, where $\epsilon_{9,j}=(c_j/(\alpha_9 b_j))e^{-r_j b_j}(1+O(e^{-\eta_9 b_j}))$. Letting $R_{\mathrm{ct}}(r,c)$ solve $\alpha_9\epsilon_9 R e^{r R}=c$, both the number of failed indices and the number of separated negative odd blocks obey
+\begin{equation}\label{eq:rev_count}
+j_{\mathrm{last}} = R_{\mathrm{ct}}(\pi,1)^2 + O(1),\qquad
+N_{\mathrm{blocks}} = \frac{R_{\mathrm{ct}}(\pi,1)^2}{12} + \frac{1}{60}\sum_{c}R_{\mathrm{ct}}(8\pi/5,c)^2 + O(1),
+\end{equation}
+so $N_{\mathrm{blocks}}/\log^2(1/\epsilon_9)\to(\frac{1}{12}+\frac{5}{256})/\pi^2$.
+\end{theorem}
+
+\begin{theorem}[Genuine skipping switch $19\to 25$ at $X=9.04$]\label{thm:skip_1925}
+At $X=9.04$, the reversed boundary of \cref{thm:reversed_gen} has a transverse switch directly between $j=19$ and $j=25$ (skipping $21$ and $23$), with every other positive-spin edge strictly positive at the tie. Moreover, $(x_{\mathrm{b}},y_{\mathrm{b}})=(4.38\times 10^{-14},9.74\times 10^{-12})$ has negative edge solely at $j\in\{19,25\}$, proving that checking a zero and its two odd neighbors cannot certify this boundary.
+\end{theorem}
+
+\begin{theorem}[Arbitrarily large jumps and triple ties near $X_0$]\label{thm:triple_ties}
+For every sufficiently large odd $j$, there is a unique charge $X_0+\delta_j$ ($\delta_j\downarrow 0$ strictly) at which the first change of binder on the reversed boundary (descending from $y_{\mathrm{b}}=a_B-a_1$) is a triple tie of exactly $\{1,j,j+2\}$; for $\delta_j<X-X_0<\delta_{j-2}$ the open binding sequence is $1,j,j+2,j+4,\dots$, skipping arbitrarily many odd spins in a single switch. Writing $\rho_0:=-(\partial_{y_{\mathrm{b}}}F_1/\partial_X F_1)(X_0,0,0)>0$, one has $\delta_j=\rho_0\hat y_j(X_0)(1+O(e^{-\gamma_{\mathrm{b}} b_j}))$ and $\delta_j-\delta_{j+2}\sim d_*\delta_j/b_j$.
+\end{theorem}
+
+\subsection{Relation to prior work}\label{sec:prior}
+Maloney--Witten~\cite{MW07} computed the pure-gravity $\mathrm{AdS}_3$ torus partition function, exhibiting the negative scalar threshold coefficient $-6$ and power corrections, and Keller--Maloney~\cite{KM14} analyzed the modular Poincar\'e series, the self-dual boson subtraction, and large-$c$ fixed-spin asymptotics while leaving the near-edge finite-spin regime nonuniform. Benjamin--Ooguri--Shao--Wang~\cite{BOSW19} uncovered odd-spin negativity at exponentially small twist and explicitly posed the all-spin positivity question for the scalar repair at $A=X/4$ with multiplicity $N>1$ (\cite[eq.~(6.16)]{BOSW19}). Benjamin--Collier--Maloney~\cite{BCM20} studied successive scalar conical-defect cancellations with lexicographically chosen weights, Di~Ubaldo--Perlmutter~\cite{DP23} analyzed doubly degenerate parity pairs at the black-hole dimension threshold, Pal--Qiao--van~Rees~\cite{PQR25} established universal microcanonical asymptotics on power-law smeared windows, Li~\cite{Li26} analyzed sub-extremal spinning seeds of degeneracy two per orientation at fixed weight $3X/4$, Chang--Liu--Ma~\cite{CLM26} constructed discrete-gap families and bounded $Z_{j,k}(1/2)$ in joint order without an explicit numerical constant, and Ferragatta--Russo--van~Rees~\cite{FRvR26} studied vacuumless bootstrap extrema. Our theorems give a self-contained effective continuation constant (\cref{thm:continuation}), completely settle the BOSW scalar multiplicity down to $X\ge 1$ (\cref{thm:scalar_all}), establish global spin-one sufficiency and spin-two twist-gap optimality across all finite $X>2$ (\cref{thm:spin2_finite,thm:crossings,thm:spin1_all}), optimize the primary dimension gap for one and two unit pairs (\cref{thm:dim_all,thm:two_distinct,thm:two_same}), and uncover the complete switching, skipping, and triple-tie geometry of multi-pair positivity boundaries (\cref{thm:no_cutoff,thm:isolated,thm:boundary,thm:transition,thm:common_bin,thm:reversed_gen,thm:rev_counts,thm:skip_1925,thm:triple_ties}). In \cref{sec:num_arb}, we provide rigorous \texttt{python-flint} ARB ball-arithmetic enclosures and microcanonical bin-cutoff verifications for all finite-case certificates.
+
+\section{Effective Kloosterman-zeta continuation and direct realization}\label{sec:kloosterman}
+
+\begin{proof}[Proof of \cref{thm:continuation}]
+\emph{Step~1 (Separation on $\ReP z>1$).} Write $e(u):=\exp(2\pi i u)$ and $\tau=x_{\mathrm{m}}+i y_{\mathrm{m}}$ ($y_{\mathrm{m}}>0$, $\sigma_{\mathrm{z}}:=\ReP z$). For the auxiliary seed $y_{\mathrm{m}}^z e(x_{\mathrm{m}})e^{-2\pi y_{\mathrm{m}}}$, sum over primitive bottom rows $(m,d)$ up to sign ($m>0$ or $(0,1)$), completing each to $\gamma\in\mathrm{SL}_2(\Z)$ with top-left entry $a_{\mathrm{top}}$; grouping by $\max(|m|,|d|)=M_{\mathrm{row}}$ ($\le 8M_{\mathrm{row}}$ rows of size $O(M_{\mathrm{row}}^{-2\sigma_{\mathrm{z}}})$) proves absolute local uniform convergence of the modular invariant $P_z(\tau)$ on $\sigma_{\mathrm{z}}>1$. A row with $m>0$ contributes $e(a_{\mathrm{top}}/m)y_{\mathrm{m}}^z m^{-2z}\rho_{\mathrm{m}}^{-2z}\exp(-2\pi(y_{\mathrm{m}}+i u_{\mathrm{m}})/(m^2\rho_{\mathrm{m}}^2))$ where $u_{\mathrm{m}}:=x_{\mathrm{m}}+d/m$ and $\rho_{\mathrm{m}}:=\sqrt{y_{\mathrm{m}}^2+u_{\mathrm{m}}^2}$. Replacing $\exp(\cdot)$ by $\exp(\cdot)-1$ defines the residual $L_z(\tau)$; since $|e^\zeta-1|\le\min(2,|\zeta|)$ for $\ReP\zeta\le 0$ and summing a decreasing radial majorant over a $1/m$-mesh costs at most $2h(0)+m\int_\R h(|u|)\,du$,
+\begin{equation}\label{eq:Lz_bound}
+|L_z(\tau)| \le 2\pi\sum_{m\ge 1} m^{-2\sigma_{\mathrm{z}}-2}\bigl(2y_{\mathrm{m}}^{-\sigma_{\mathrm{z}}-1} + m I_{\sigma_{\mathrm{z}}} y_{\mathrm{m}}^{-\sigma_{\mathrm{z}}}\bigr),\qquad
+I_{\sigma_{\mathrm{z}}} := \int_\R (1+v^2)^{-\sigma_{\mathrm{z}}-1/2}\,dv,
+\end{equation}
+locally uniformly for $\sigma_{\mathrm{z}}>0$, with Fourier coefficients $O(y_{\mathrm{m}}^{-\sigma_{\mathrm{z}}})$. For the removed term, tiling translates of $d\bmod m$ yields Fourier coefficient $Z_{j,1}(z)y_{\mathrm{m}}^{1-z}\int_\R(1+v^2)^{-z}e(-jy_{\mathrm{m}}v)\,dv$. At $j=0$, $\sum_{b\mid m}S(0,1;b)=\1_{m=1}$ gives $c_z y_{\mathrm{m}}^{1-z}$ with $c_z:=\sqrt{\pi}\,\Gamma(z-1/2)/(\Gamma(z)\zeta(2z))$, holomorphic near $[1/2,11/10]$ with $c_{1/2}=2$. For $j\neq 0$, writing $n:=|j|$, $h_n:=(2\pi n)^{-1}$, $\nu_z:=z-1/2$, \leavevmode\phantomsection\label{nt:Wz}$K_{\nu_z}(v):=\int_0^\infty e^{-v\cosh t}\cosh(\nu_z t)\,dt$, $D_z:=2\sqrt{\pi}\,2^{-\nu_z}(2\pi)^{z-1}K_{\nu_z}(1)/\Gamma(z)$, and $W_z(v):=\sqrt{v}\,K_{\nu_z}(v)/K_{\nu_z}(1)$ yields the Fourier decomposition
+\begin{equation}\label{eq:Pz_fourier}
+P_z(\tau) = B_z(\tau) + \sum_{j\neq 0} a_{\mathrm{f},j} W_z(2\pi|j|y_{\mathrm{m}})e(j x_{\mathrm{m}}),\qquad
+B_z(\tau) := y_{\mathrm{m}}^z e(x_{\mathrm{m}})e^{-2\pi y_{\mathrm{m}}} + c_z y_{\mathrm{m}}^{1-z} + L_z(\tau),
+\end{equation}
+with $a_{\mathrm{f},j}:=D_z n^{z-1}Z_{j,1}(z)$ and $W_z(1)=1$.
+
+\emph{Step~2 (Uniform Banach contraction along $[1/2,11/10]$).} For each $\tau$, let $U_{\mathrm{red}}+i Y_{\mathrm{red}}$ be a modular representative of maximal height with $|U_{\mathrm{red}}|\le 1/2$ (measurable by deterministic tie-breaking, obeying $Y_{\mathrm{red}}\ge\sqrt{3}/2$ and $Y_{\mathrm{red}}\le 1/h_n$ along $y_{\mathrm{m}}=h_n$). Equating the $j$-th Fourier coefficient of $P_z(U_{\mathrm{red}}+i Y_{\mathrm{red}})=P_z(x_{\mathrm{m}}+i h_{|j|})$ yields $a_{\mathrm{f}}=b_{\mathrm{f}}+T_{\mathrm{op}}a_{\mathrm{f}}$, where
+\begin{equation}\label{eq:contraction_sys}
+\begin{aligned}
+b_{\mathrm{f},j} &:= \int_0^1 e(-j x_{\mathrm{m}})\bigl[B_z(U_{\mathrm{red}}+i Y_{\mathrm{red}})-B_z(x_{\mathrm{m}}+i h_{|j|})\bigr]\,dx_{\mathrm{m}},\\
+(T_{\mathrm{op}}a_{\mathrm{f}})_j &:= \int_0^1 e(-j x_{\mathrm{m}})\sum_{\ell\neq 0}a_{\mathrm{f},\ell}W_z(2\pi|\ell|Y_{\mathrm{red}})e(\ell U_{\mathrm{red}})\,dx_{\mathrm{m}}.
+\end{aligned}
+\end{equation}
+In the weighted norm $\|a_{\mathrm{f}}\|_3:=\sup_{j\neq 0}|a_{\mathrm{f},j}|/|j|^3$, $\|b_{\mathrm{f}}\|_3<\infty$ holomorphically on a neighborhood of $[1/2,11/10]$ because~\eqref{eq:Lz_bound} grows at most like $|j|^{\sigma_{\mathrm{z}}+1}$ along $y_{\mathrm{m}}=h_{|j|}$ with $\sigma_{\mathrm{z}}+1<2.2<3$. For real $z\in[1/2,11/10]$ and $v\ge 1$, $|W_z(v)|\le\sqrt{v}\,e^{1-v}$ (and twice this on a complex neighborhood), while $2\pi Y_{\mathrm{red}}>5$; hence in both $\|\cdot\|_3$ and $\ell_\infty$ (using $(1+1/n)^{7/2}\le 2^{7/2}<12$),
+\begin{equation}\label{eq:row_contraction}
+\|T_{\mathrm{op}}\|_{\R} \le 2\sum_{n\ge 1} n^3\sqrt{5n}\,e^{1-5n} \le \frac{2\sqrt{5}\,e^{-4}}{1-12e^{-5}} < \frac{1}{8}
+\end{equation}
+(complex norm $<1/4$; \cref{fig:central}(b)). Thus $\sum_{r\ge 0}T_{\mathrm{op}}^r b_{\mathrm{f}}$ converges locally uniformly to the unique holomorphic solution on a neighborhood of $[1/2,11/10]$, agreeing with $a_{\mathrm{f}}$ on $\sigma_{\mathrm{z}}>1$ and continuing $Z_{j,1}(z)$ and $P_z(\tau)$ (preserving modular invariance by analytic identity).
+
+\emph{Step~3 (Explicit numerical constant and divisor reduction).} At $z=1/2$,~\eqref{eq:Lz_bound} gives $|L_{1/2}(U_{\mathrm{red}}+iY_{\mathrm{red}})|<100$, while tiling and splitting at $\lfloor\rho_{\mathrm{m}}^{-1/2}\rfloor$ yields $\int_0^1|L_{1/2}(x_{\mathrm{m}}+iy_{\mathrm{m}})|\,dx_{\mathrm{m}}\le 96$. Since $\{\sqrt{Y_{\mathrm{red}}}>t\}$ has measure $\le 2/t^2$ along $y_{\mathrm{m}}=h_n$, $\int_0^1\sqrt{Y_{\mathrm{red}}}\,dx_{\mathrm{m}}\le 3$, giving $|b_{\mathrm{f},j}|\le 204$ and hence $|a_{\mathrm{f},j}|\le 204\cdot 8/7$ in $\ell_\infty$ by~\eqref{eq:row_contraction}. Together with $D_{1/2}=2K_0(1)/\sqrt{2\pi}>1/12$, this proves $|Z_{j,1}(1/2)|<4096\sqrt{|j|}$. Finally, double finite Fourier inversion on $\Z/m\Z$ establishes $S(j,k;m)=\sum_{\ell\mid(j,k,m)}\ell\,S(jk/\ell^2,1;m/\ell)$, whose Dirichlet series continues to $Z_{j,k}(z)=\sum_{\ell\mid(j,k)}\ell^{1-2z}Z_{jk/\ell^2,1}(z)$, proving~\eqref{eq:Z_bound}. Replacing the auxiliary seed by $y_{\mathrm{m}}^z e(kx_{\mathrm{m}})e^{2\pi(q+r)y_{\mathrm{m}}}$ preserves local continuation of the residual via~\eqref{eq:Lz_bound} and recovers~\eqref{eq:Fj_def} via $2K_0(2\pi|j|y_{\mathrm{m}})=\int_0^\infty e^{-2\pi y_{\mathrm{m}}(|j|+2t_{\mathrm{tw}})}(t_{\mathrm{tw}}(t_{\mathrm{tw}}+|j|))^{-1/2}\,dt_{\mathrm{tw}}$, while $\sum_{b\mid m}S(0,k;b)=m\1_{m\mid k}$ and $\zeta(0)=-1/2$ yield the exact scalar atoms $2d(|k|)$ ($k\neq 0$) and $-1$ ($k=0$).
+\end{proof}
+
+\begin{proposition}[Direct modular realization for $J=1$ without zeta continuation]\label{prop:direct_J1}
+For the unit spin-$1$ pair ($R_j\equiv 0$),~\eqref{eq:Fj_def}, the direct terms, and the scalar atom $-2$ arise directly from the absolutely convergent Poincar\'e sum of $V_{\mathrm{dir}}(\tau):=\sqrt{y_{\mathrm{m}}}\sum_{\mathcal{V}}w_{\mathrm{row}}e^{2\pi i(r-q)x_{\mathrm{m}}}[e^{2\pi(q+r)y_{\mathrm{m}}}-1]$ over $\mathrm{SL}_2(\Z)$ cosets, and adding two copies of the modular-invariant reduced self-dual boson $B_0(\tau):=\sqrt{y_{\mathrm{m}}}\sum_{l,k\in\Z}e^{-\pi y_{\mathrm{m}}(l^2+k^2)+2\pi i x_{\mathrm{m}}lk}$ cancels the negative atom.
+\end{proposition}
+
+\begin{proof}
+Because total weights at input spins $\pm 1$ cancel separately, $V_{\mathrm{dir}}(\tau)=O(y_{\mathrm{m}}^{3/2})$ uniformly as $y_{\mathrm{m}}\downarrow 0$, so $\sum V_{\mathrm{dir}}(\gamma\tau)$ converges absolutely locally uniformly by comparison with $\sum M_{\mathrm{row}}^{-2}$. For $s>0$, replacing the extra subtraction phase $e^{-2\pi i k u_{\mathrm{m}}/[s^2(y_{\mathrm{m}}^2+u_{\mathrm{m}}^2)]}$ by $1$ leaves the six-row sum unchanged; multiplying the Gaussian transform $\int_0^\infty e^{-2\pi z l}C_{q/s^2}(l)l^{-1/2}\,dl=(2z)^{-1/2}e^{2\pi q/(s^2 z)}$ at $z=y_{\mathrm{m}}\mp i u_{\mathrm{m}}$ and inverting via Gaussian mollification recovers~\eqref{eq:Fj_def} with $R_j=0$. Two-dimensional Poisson summation proves $B_0(\tau)=B_0(-1/\tau)$, yielding full modular invariance and canceling $-2\sqrt{y_{\mathrm{m}}}$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_kloosterman_central.pdf}
+\caption{\textbf{(a)} Rigorously enclosed central Kloosterman-zeta values $Z_{j,1}(1/2)$ and $Z_{j,-1}(1/2)$ ($j=1,\dots,4$) from \texttt{python-flint} ARB ball arithmetic (\cref{sec:num_arb}), resolving the sharp sign asymmetry and $R_1(J=2)=-0.059321\dots$. \textbf{(b)} Exponential decay of the $|j|^3$-weighted Banach contraction terms in~\eqref{eq:row_contraction} (sum $0.08833<1/8$, \cref{thm:continuation}).}
+\label{fig:central}
+\end{figure}
+
+\section{Single-pair positivity, spin-two optimality, and detachment crossings}\label{sec:single_pair}
+
+\begin{proof}[Proof of \cref{thm:single_large}]
+\emph{Step~1 (Absolute convergence, $j=0$, and strict monotonicity in $t_{\mathrm{tw}}$ and $p$).} Expanding $C_{q/s^2}(j+t_{\mathrm{tw}})C_{r/s^2}(t_{\mathrm{tw}})-1$ in nonnegative monomials of positive degree shows each image $s\ge 2$ is bounded by $s^{-2}$ times the $s=1$ series (and likewise for $t_{\mathrm{tw}}$- and $p$-derivatives), with $\sum_{s\ge 2}s^{-2}\le 3/4$. Thus~\eqref{eq:Fj_def} converges absolutely locally uniformly and differentiates termwise; every positive seed contributes at least $1/4$ of its $s=1$ image (and derivative). At $j=0$, $S(0,0;s)\ge S(0,\pm 1;s)$ bounds the vacuum summand below by $S(0,0;s)(C_{X/s^2}(t_{\mathrm{tw}})-C_{(X-1)/s^2}(t_{\mathrm{tw}}))^2\ge 0$ (strictly positive at $s=1,t_{\mathrm{tw}}>0$). For $j\ge 1$, setting $u_{\mathrm{m1}}:=4\pi\sqrt{X(j+t_{\mathrm{tw}})}$, $v_{\mathrm{m1}}:=4\pi\sqrt{X t_{\mathrm{tw}}}$, and $D_{\mathrm{vac}}(z):=\cosh z-\cosh(\sqrt{1-1/X}\,z)$, the $s=1$ vacuum $t_{\mathrm{tw}}$-derivative exceeds $\pi^2 e^{u_{\mathrm{m1}}+v_{\mathrm{m1}}}/[X(1+v_{\mathrm{m1}})]$, while all $s\ge 2$ vacuum terms together cost at most $64\pi^2 X e^{(u_{\mathrm{m1}}+v_{\mathrm{m1}})/2}$, whose ratio is $\le 128 X^2 e^{-2\pi\sqrt{X}}<1$ already for all $X\ge 1$. Hence $F_j(t_{\mathrm{tw}})$ increases strictly in $t_{\mathrm{tw}}\ge 0$, reducing positivity to $F_j(0)\ge 0$ for all $j\ge 1$.
+
+\emph{Step~2 (Isolation of competitive images and spin-one root).} For $p\le H$ (or $0\le n_{\mathrm{sc}}\le 2$), writing $M_{\mathrm{lead},j}:=f_p(j)+f_{p-J}(j)$ (resp.\ $n_{\mathrm{sc}}f_A(j)$), $S(j,k;2)=(-1)^{j+k}$ isolates the $s=2$ vacuum term, while $s\ge 3$ vacuum images ($\le 18 f_{X/9}$), $s\ge 2$ seed images ($\le 8 f_{H/4}\le 8 f_{X/9}$), and~\eqref{eq:Z_bound} ($|R_j|\le e^{\pi\sqrt{X}}\sqrt{j}$ for $X\ge 36$) yield
+\begin{equation}\label{eq:competitive}
+\begin{aligned}
+F_j(0) &= M_{\mathrm{lead},j} + (-1)^j\bigl(f_A(j)+f_B(j)\bigr) + E_{\mathrm{err},j},\\
+|E_{\mathrm{err},j}| &\le \epsilon_{\mathrm{err},j}C_A(j),\qquad
+\epsilon_{\mathrm{err},j} := 64 e^{-2\pi\sqrt{Xj}/3} < \frac{1}{100 X}.
+\end{aligned}
+\end{equation}
+Even $j$ pass immediately; for $p\ge H$, $C_H(j)/C_A(j)\ge e^3/2>10$ guarantees strict positivity. Putting $z_q:=4\pi\sqrt{q}$, on $[A-1,A]$ one has $C'_q(1)/C_A(1)>1/\sqrt{X}$, on $[A,A+1/32]$ $C'_q(1)/C_A(1)<14/\sqrt{X}$, and $C'_A(1)/C_A(1)>10/\sqrt{X}$. At $p\le A+1/32$, $C_p(1)-C_A(1)\le \frac{14}{32}C_A(1)/\sqrt{X}$ cannot cover $C_B(1)-C_{p-J}(1)>\frac{23}{32}C_A(1)/\sqrt{X}$, forcing $p>A+1/32$ and yielding the unique root prescription $p_J$.
+
+\emph{Step~3 (Higher odd spins, spin-$2$ optimality, and asymptotics).} Set $U_{\mathrm{sp},j}:=C_p(j)-C_A(j)$ and $L_{\mathrm{sp},j}:=C_B(j)-C_{p-J}(j)$. Passing $j=1$ gives $U_{\mathrm{sp},1}\ge C_A(1)/(4\sqrt{X})$ and $U_{\mathrm{sp},1}-L_{\mathrm{sp},1}\ge -\epsilon_{\mathrm{err},1}C_A(1)$. For odd $j\ge 3$, $K_{\mathrm{rat}}(q):=\partial_q C_q(j)/\partial_q C_q(1)=b_j\sinh(b_j z_q)/\sinh z_q$ increases strictly in $q$ with $\partial_z\log K_{\mathrm{rat}}\ge (b_j-1)/2$ on $[z_B,z_A]$, giving $K_{\mathrm{rat}}(B)/K_{\mathrm{rat}}(A)\le e^{-1/\sqrt{X}}$ and $K_{\mathrm{rat}}(A)C_A(1)/C_A(j)\ge b_j$. Integrating over $[A,p]$ and $[p-J,B]$ (if $p-J<B$) yields $U_{\mathrm{sp},j}-L_{\mathrm{sp},j}\ge b_j C_A(j)[1/(8X)-\epsilon_{\mathrm{err},1}]>\epsilon_{\mathrm{err},j}C_A(j)$, proving equivalence to~\eqref{eq:spin1_test}. At $J=2,p=A+7/8$, $\int_0^{7/8}(C'_{A+x}-C'_{B-x})\,dx>2C_A(1)/X$ beats~\eqref{eq:competitive}, so $p_2<A+7/8$; for $J\ge 3$, lowering from $2$ to $J$ at $p=p_2$ loses at least $C'_{A-3}(1)>C_A(1)/(100\sqrt{X})>2\epsilon_{\mathrm{err},1}C_A(1)$, forcing $p_J>p_2$. Expanding $C_{A+y}(1)/C_A(1)=1+4\pi y/\sqrt{X}+8\pi^2 y^2/X+O_J(X^{-3/2})$ in $F_1(0)=0$ proves~\eqref{eq:pJ_asymp}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:spin2_finite,thm:crossings,thm:spin1_all}]
+For $2<X\le 15/2$ at $J=2,p=2$,~\eqref{eq:Z_bound} gives $|R_j|<26000 b_j$ ($\sigma_{-1}(\gcd(j,2))\le 3/2$). In units of $C_2(j)$ ($C_2(1)\simeq 2.61\times 10^7$), the $s=2$ vacuum images contribute at most $[f_{15/8}(j)+f_{13/8}(j)]/C_2(j)\le 0.743$, the $s\ge 3$ vacuum images at most $4\sum_{s\ge 3}f_{7.5/s^2}(j)/C_2(j)<0.030$, the $s\ge 2$ pair images $<0.001$, and $|R_j|/C_2(j)<0.001$; these sum to $<0.78<0.99$, so $p=2$ passes all spins. On $15/2\le X\le 36$, isolating modulus $3$ in the vacuum bounds the relative error in~\eqref{eq:competitive} by $\eta_{\mathrm{fin},j}:=4e^{-2\pi\sqrt{X}b_j/3}+20e^{-\pi\sqrt{X}b_j}+6e^{-0.83\pi\sqrt{X}b_j}+52000 b_j e^{-2\pi\sqrt{X}b_j}<1/(4X)$ (and $<0.01/X$ for $j\ge 3$), forcing $p>A+1/24$, $U_{\mathrm{sp},1}/C_A(1)>0.45/\sqrt{X}$, and $K_{\mathrm{rat}}(B)/K_{\mathrm{rat}}(A)\le e^{-2/\sqrt{X}}$, so $(U_{\mathrm{sp},j}-L_{\mathrm{sp},j})/C_A(j)\ge b_j(0.45/X-\eta_{\mathrm{fin},1})>\eta_{\mathrm{fin},j}$. At fixed $p=2$, $\partial_X F_1(0;2,2)\le -D_{\mathrm{v},2}+18 D_{\mathrm{v},3}<0$ (where $D_{\mathrm{v},s}:=\partial_X f_{X/s^2}(1)$), producing the unique corner $X_c\in(15/2,8)$ with right derivative $-\partial_X F_1/\partial_p F_1>0$. For $J\ge 3$ at $p=p_2$, the vacuum cancels and $C_{p-2}-C_{p-J}>0.85 C_{p-2}$ exceeds both seed remainders and constant shifts ($<0.75 C_{p-2}$), completing \cref{thm:spin2_finite} (\cref{fig:spin2_corner}(a)).
+
+For \cref{thm:crossings},~\eqref{eq:Z_bound} bounds $|R_1|<58000$ and $|R_j|<240000 b_j$ ($j\ge 2$) for all pairs and scalars on $X\le 36$, retaining the same spin-one lift on $X\ge 15/2$. For $3\le J\le 7$ with $J<X<15/2$, already at $p=J$ and $t_{\mathrm{tw}}=0$ the $s=1$ vacuum cancels, the $s\ge 2$ vacuum images cost at most $10.4 f_{15/8}(j)$ and the $s\ge 2$ pair images at most $2.6 f_{J/4}(j)$ (using $f_{\lambda q}\le\lambda f_q$ for $0<\lambda\le 1$ and $\sum_{s\ge 2}4/s^2<2.6$), while~\eqref{eq:Z_bound} gives $|R_j|\le 48400 b_j$; their total is at most $0.11 f_J(j)$ (worst at $J=3,j=1$: $1.55\times 10^8$ against $f_3(1)=1.42\times 10^9$), and $F_j$ increases in $p$, establishing~\eqref{eq:spin1_test} for every $J\ge 2$ and $X>J$. At $X=4J-2\sqrt{J}$ we have $H<J$ (passing), at $X=4J$ we have $p=A$ (failing), and strict $\partial_X F_1<0$ yields the unique crossing $X_{c,J}$. Comparing endpoint seeds $J$ and $J+1$ at $X_{c,J}$ shows $C_{J+1}-C_J>C_{J+1}/\sqrt{J+1}$ beats remainders and constants, proving strict ordering $X_{c,J}<X_{c,J+1}$; taking logarithms of $C_J=C_A+C_B-1+O(\epsilon_{\mathrm{err},1}C_A)$ gives $2\pi\sqrt{X_{c,J}}=4\pi\sqrt{J}-\log 2+\pi/(4\sqrt{J})+O(J^{-1})$, whose square is~\eqref{eq:XcJ_asymp} (\cref{fig:spin2_corner}(b)).
+
+For \cref{thm:spin1_all} ($J=1$ with two bosons, $R_j\equiv 0$), on $1<X\le 3.6$ at $p=1$ the $s=2$ vacuum costs $f_{0.9}(1)+f_{0.65}(1)\le 0.613 f_1(1)$, the $s\ge 3$ vacuum costs $\le 4\sum_{s\ge 3}f_{3.6/s^2}(1)<0.049 f_1(1)$, and the $s\ge 2$ pair image costs $<0.003 f_1(1)$, totaling $<0.67 f_1(1)$ (and decaying exponentially faster for $j\ge 2$); for $p\ge A+0.1$, $f_p(j)/f_A(j)>e^{0.45 b_j}$ beats all vacuum terms. On $3.6\le X\le 7.5$ with $1\le p\le A+0.1$, the $s\ge 3$ vacuum and $s\ge 2$ pair remainders total $<0.59 f_B(1)$, so passing $j=1$ forces $f_p(1)>f_A(1)+0.41 f_B(1)$ (giving $p-A>0.010$); for all odd $j\ge 3$, $f_p(j)-f_A(j)-f_B(j)$ exceeds all higher-image remainders by a factor $>17$ at $X=3.6,j=3$ and growing monotonically in $X,j$. Failure at $X=4,p=1=A$ and strict $X$-decrease yield the unique corner $X_{c,1}\in(3.6,4)$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_spin2_corner_and_crossings.pdf}
+\caption{\textbf{(a)} Optimal single-pair thresholds $p_2(X)$ (no bosons, \cref{thm:spin2_finite}) and $p_1(X)$ (two bosons, \cref{thm:spin1_all}) resolving the finite-charge detachment corners $X_c\simeq 7.7558$ ($c_c\simeq 187.14$) and $X_{c,1}\simeq 3.8866$. \textbf{(b)} Detachment advances $4J-X_{c,J}$ ($J=2,\dots,8$) matching \cref{thm:crossings}'s expansion~\eqref{eq:XcJ_asymp}.}
+\label{fig:spin2_corner}
+\end{figure}
+
+\section{The BOSW scalar threshold down to \texorpdfstring{$X\ge 1$}{X >= 1}}\label{sec:scalar}
+
+\begin{proof}[Proof of \cref{thm:scalar_large,thm:scalar_all}]
+For $X\ge 36$, $F_1(0;1)<0<F_1(0;2)$ gives a unique zero $n_*(X)\in(1,2)$ obeying~\eqref{eq:nstar_asymp}, and replacing $K_{\mathrm{rat}}$ by $G_{\mathrm{sc}}(q):=f_q(j)/f_q(1)=[\sinh(b_j z_q/2)/\sinh(z_q/2)]^2$ gives $G_{\mathrm{sc}}(B)/G_{\mathrm{sc}}(A)\le e^{-1/\sqrt{X}}$, lifting $j=1$ to all odd $j\ge 3$ and proving \cref{thm:scalar_large}.
+
+To reach $X\ge 1$ unconditionally, set \leavevmode\phantomsection\label{nt:Hj}$H_j:=Z_{j,1}(1/2)+Z_{-j,1}(1/2)$ ($R_j=-H_j$ for the scalar repair) and apply \cref{thm:continuation} to $Q_{\mathrm{sym}}:=P_{1/2}+\overline{P_{1/2}}$. Its scalar mode at reduced height $Y_{\mathrm{red}}\ge\sqrt{3}/2$ is $L_{\mathrm{sc}}(Y_{\mathrm{red}}):=4\sqrt{Y_{\mathrm{red}}}[1-\sum_{s\ge 1}\frac{\mu_{\mathrm{M}}(s)}{s}J_{\mathrm{sc}}(\pi/(s^2 Y_{\mathrm{red}}))]$, where $\mu_{\mathrm{M}}(s)=S(0,1;s)$ is the M\"obius function and $J_{\mathrm{sc}}(x):=\int_0^\infty e^{-t}(1-\cos(2\sqrt{xt}))t^{-1}\,dt=\sum_{m\ge 1}(-1)^{m+1}(4x)^m(m-1)!/(2m)!$. Finite $240$-subinterval \texttt{python-flint} ARB ball enclosures on $Y_{\mathrm{red}}\in[\sqrt{3}/2,6.4]$ (\texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py}, \cref{sec:num_arb}, using the mean-value bound $|J_{\mathrm{sc}}'(x)|\le 2$) together with $|J_{\mathrm{sc}}(x)|\le 2x$ on $Y_{\mathrm{red}}>6.4$ certify $-4.56<L_{\mathrm{sc}}(Y_{\mathrm{red}})\le 4\sqrt{Y_{\mathrm{red}}}$, $L_{\mathrm{sc}}<-2.89<-2$ ($Y_{\mathrm{red}}\le 2$), and $L_{\mathrm{sc}}>+0.10>-1$ ($Y_{\mathrm{red}}\ge 4$). Integrating $Q_{\mathrm{sym}}$ against $\cos(2\pi j x_{\mathrm{m}})$ at $y_{\mathrm{m}}=h_j$ yields $|H_j|<110\sqrt{j}$ for all $j\ge 1$, and isolating the signed low-height residuals at $j=1$ yields the sharper one-sided bound $H_1>-7$.
+
+Expand the spin-one edge around $X=1$ via $F_1(0;n_{\mathrm{sc}})=n_{\mathrm{sc}}T_{\mathrm{sc}}(X)-N_{\mathrm{sc}}(X)$ with $N_{\mathrm{sc}}(X):=H_1+U_{\mathrm{sc}}(X)+V_{\mathrm{sc}}(X-1)$, where \leavevmode\phantomsection\label{nt:aspm}$a_s^{\pm}:=S(1,\pm 1;s)/s$, $a_s^0:=S(1,0;s)/s$, $u_m:=\sum_{s\ge 1}(a_s^--a_s^0)s^{-2m}$, $v_m:=\sum_{s\ge 1}(a_s^+-a_s^0)s^{-2m}$, $t_m:=\sum_{s\ge 1}a_s^0 s^{-2m}=1/\zeta(2m+1)$, and $U_{\mathrm{sc}}(x)=\sum_{m\ge 1}g_m 4^m u_m x^m$, $V_{\mathrm{sc}}(x)=\sum_{m\ge 1}g_m 4^m v_m x^m$, $T_{\mathrm{sc}}(x)=\sum_{m\ge 1}g_m t_m x^m$ ($g_m:=(2\pi)^{2m}/(2m)!$). Direct summation through $s=128$ yields $u_1>0.42$, $v_1>0.20$, and $4^m u_m\ge 1$, $4^m v_m\ge 0.7$ for all $m\ge 2$. Letting $r_{\mathrm{cf},k}:=[z^k]N_{\mathrm{sc}}(1+z)/[z^k]T_{\mathrm{sc}}(1+z)$, exact rational brackets give $r_{\mathrm{cf},0}\in(1.159,1.620)$, $r_{\mathrm{cf},1}\in(1.136,1.143)$, $r_{\mathrm{cf},2}\in(1.118,1.119)$, strictly increasing through $r_{\mathrm{cf},10}\in(1.404,1.405)$, while for $k\ge 10$ comparing to $1+1/D_{\mathrm{cf},k}$ ($D_{\mathrm{cf},k}:=\sum_{l\ge 0}\binom{k+l}{k}g_{k+l}/g_k$) proves $r_{\mathrm{cf},k+1}-r_{\mathrm{cf},k}>0$ and $r_{\mathrm{cf},k}\to 2$.
+
+Consequently, $n_*(X)=N_{\mathrm{sc}}(X)/T_{\mathrm{sc}}(X)\in(1.118,2)$ for all $X\ge 1$. Moreover, $h_{\mathrm{sc}}:=N_{\mathrm{sc}}''/T_{\mathrm{sc}}''$ is strictly increasing (every cross-term $(i-j)(r_{\mathrm{cf},i+2}-r_{\mathrm{cf},j+2})(X-1)^{i+j-1}>0$ for $i>j$). Setting $g_{\mathrm{sc}}:=N_{\mathrm{sc}}'/T_{\mathrm{sc}}'$, $(T_{\mathrm{sc}}'(h_{\mathrm{sc}}-g_{\mathrm{sc}}))'=T_{\mathrm{sc}}'h_{\mathrm{sc}}'>0$ with $h_{\mathrm{sc}}(1)<g_{\mathrm{sc}}(1)$ forces $g_{\mathrm{sc}}'$ to cross from negative to positive at most once; then $(T_{\mathrm{sc}}(g_{\mathrm{sc}}-n_*))'=T_{\mathrm{sc}}g_{\mathrm{sc}}'$ with $g_{\mathrm{sc}}(1)<n_*(1)$ and $n_*(\infty)=2>n_*(1)$ forces $n_*'$ to have a unique simple zero $X_{\min}\in(1,\infty)$ (\cref{fig:scalar_bosw}). Finally, on $1\le X\le 7.5$ with $L_{\mathrm{v},s}:=f_{X/s^2}(j)$ and $\rho_{\mathrm{sc},j}:=f_B(j)/L_{\mathrm{v},2}$, higher images and constants cost at most $2L_{\mathrm{v},3}+5L_{\mathrm{v},4}+4L_{\mathrm{v},5}+37L_{\mathrm{v},6}+110\sqrt{j}$ ($<0.32 L_{\mathrm{v},2}$ for $j=2$, $<0.028 L_{\mathrm{v},2}$ for $j\ge 5$, and $<0.033 L_{\mathrm{v},2}$ at $j=3$ after using positive modulus-$3$ vacuum signs), while $n_*(X)-1-\rho_{\mathrm{sc},j}>0.033$ holds across all odd $j\ge 3$ (separating $X\le 4$ where $\rho_{\mathrm{sc},j}<0.055$ and $4\le X\le 7.5$ where $\rho_{\mathrm{sc},j}/\rho_{\mathrm{sc},1}<0.43$ and $n_*(X)\ge 1+0.7\rho_{\mathrm{sc},1}-7/f_A(1)$).
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_scalar_minimum_bosw.pdf}
+\caption{\textbf{(a)} Critical BOSW (6.16) scalar multiplicity $n_*(X)$ across $X\in[1,80]$ strictly dominating the spin-$3$ and spin-$5$ zeros and converging to $2-\pi/\sqrt{X}$ (\cref{thm:scalar_large,thm:scalar_all}). \textbf{(b)} Zoom onto the unique interior minimum $n_*(X_{\min})\simeq 1.1444$ at $X_{\min}\simeq 1.9232$, below the endpoint $n_*(1)\simeq 1.2196$.}
+\label{fig:scalar_bosw}
+\end{figure}
+
+\section{Exact optimization of the primary dimension gap}\label{sec:dim_gap}
+
+\begin{proof}[Proof of \cref{thm:dim_large,thm:dim_all}]
+For $X\ge 36$, $P(X)\in(A,H)$ obeys $4\pi(\sqrt{P}-\sqrt{A})=\log 2+O(X^{-1/2})$. For $3A/4\le J\le H$, $f_{p-J}(1)/C_A(1)\le 2e^{-2\pi(1-\sqrt{5/12})\sqrt{X}}$ makes $|p_J-\max(J,P)|\le 7\sqrt{X}\,e^{-2\sqrt{X}}$ via~\eqref{eq:competitive}, while $J<3A/4$ loses $>1$ in cost, proving \cref{thm:dim_large}.
+
+For all $X>1$ (\cref{thm:dim_all}), first compare equal cost $D_J\ge J+1$ between spins $J$ and $J+1$ at polarity $q_{\mathrm{eq}}:=p_J+1/2\ge J+1$. The vacuum cancels identically; by convexity of $f_v(1)$, the $s=1$ seed gain is $f_{q_{\mathrm{eq}}}-f_{q_{\mathrm{eq}}-1/2}-(f_{q_{\mathrm{eq}}-J-1/2}-f_{q_{\mathrm{eq}}-J-1})\ge\frac{1}{4}C''_{q_{\mathrm{eq}}-1}(1)>0.04 C_{q_{\mathrm{eq}}}(1)/q_{\mathrm{eq}}$, exceeding both image remainders and $|H_{J+1}-H_J|\le 220\sqrt{q_{\mathrm{eq}}}$ ($<0.004 C_{q_{\mathrm{eq}}}(1)/q_{\mathrm{eq}}$ for $q_{\mathrm{eq}}\ge 2$). Hence $D_{J+1}<D_J$ whenever $D_J>J+1$ (and $D_{J+1}=J+1$ when $D_J=J+1$).
+
+Next, test $p=h_{\mathrm{mid}}=J+1/2$ along $P\in[h_{\mathrm{mid}}-1/4,h_{\mathrm{mid}}]$ (where $X>J+1$ and $z_{h_{\mathrm{mid}}}>15.38$). At $P=h_{\mathrm{mid}}-1/4$, $f_{h_{\mathrm{mid}}}(1)-f_P(1)>C_{h_{\mathrm{mid}}}(1)/(2\sqrt{h_{\mathrm{mid}}})$ beats all remainders and constants ($<0.06 C_{h_{\mathrm{mid}}}(1)/\sqrt{h_{\mathrm{mid}}}$), so the edge passes. At $P=h_{\mathrm{mid}}$, the leading terms cancel; the modulus-$3$ vacuum cost $+L_{\mathrm{v},3}$ dominates higher vacuum terms ($>0.74 L_{\mathrm{v},3}$), while the seed remainders, $f_{1/2}(1)$, and $|H_J-H_1|$ total $<0.67 L_{\mathrm{v},3}$, so the edge fails strictly. By strict decrease in $X$, there is a unique switch $Y_J$ obeying~\eqref{eq:YJ_bracket} (\cref{fig:dim_switches}). Iterating the equal-cost comparison establishes spin $J$ as the unique optimum on $(Y_{J-1},Y_J)$ and proves failure of nearest-integer rounding on $(Y_J,P^{-1}(h_{\mathrm{mid}}))$. Isolating the vacuum terms at moduli $3$ and $4$ together with the seed modulus-$2$ coefficient $(-1)^{J+1}/2$ in $f_{h_{\mathrm{mid}}}(1)-f_{P(Y_J)}(1)$ and linearizing via $C'_{h_{\mathrm{mid}}}(1)$ yields~\eqref{eq:YJ_parity}.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_dimension_gap_switches.pdf}
+\caption{\textbf{(a)} Exact optimal primary dimension cost $D_{\min}(X)=\min_J(2p_J-J)$ across $X\in(1,22]$ with switch ties $Y_1,\dots,Y_5$ (\cref{thm:dim_all}). \textbf{(b)} Strict positive advance $h_{\mathrm{mid}}-P(Y_J)$ ($J=1,\dots,10$) demonstrating failure of nearest-spin rounding and matching the leading modulus-$3$ bias of~\eqref{eq:YJ_parity}.}
+\label{fig:dim_switches}
+\end{figure}
+
+\section{Two unit pairs, delayed first failures, and isolated exceptions}\label{sec:two_pairs}
+
+\begin{proof}[Proof of \cref{thm:two_distinct,thm:two_same}]
+Each extra unit pair contributes strictly positively at every $j>0$ (its $s=1$ image $\ge f_k(j)/4$ dominates its continued term $\le 110(jk)^{3/2}$), and the joint scalar atom is $-6+4d(m_{\mathrm{sp}})+4d(k_{\mathrm{sp}})\ge 6$. At cost $\le D_{\mathrm{two}}$, saturating the polarity cap $(D_{\mathrm{two}}+i)/2$ at spin $i\le D_{\mathrm{two}}$ strictly increases the $j=1$ response with $i$ by the second-difference estimate of \cref{thm:dim_all}, so the formal maximum over distinct spins on $m_{\mathrm{sp}}\le D_{\mathrm{two}}<m_{\mathrm{sp}}+1$ is uniquely attained by the adjacent saturated pairs $(m_{\mathrm{sp}},p),(m_{\mathrm{sp}}-1,p-1/2)$. For $X\ge 7.5$ and $p\le H$, writing $F_j(0)=f_p(j)+f_{q_{\mathrm{p}}}(j)+(-1)^j(f_A(j)+f_B(j))+e_{\mathrm{tw},j}C_A(j)$ with $|e_{\mathrm{tw},j}|\le\lambda_{\mathrm{tw},j}$ ($X\lambda_{\mathrm{tw},1}<0.17$, $X\lambda_{\mathrm{tw},j}<0.01$ for $j\ge 3$) forces $p>A+0.02$ at $j=1$ and lifts positivity to all odd $j\ge 3$ via $K_{\mathrm{rat}}(B)/K_{\mathrm{rat}}(A)\le e^{-2/\sqrt{X}}$. Testing $X=4r_{\mathrm{tr}}-1/2$ (passing by $\int_0^{1/8}(C'_{A+t}-C'_{B-t})\,dt>1.5 C_A(1)/X$) and $X=4r_{\mathrm{tr}}-0.08$ (failing) locates $T_{m_{\mathrm{sp}}},W_{m_{\mathrm{sp}}}$ and expanding $d=r_{\mathrm{tr}}-A$ gives~\eqref{eq:TW_asymp}, completing \cref{thm:two_distinct}.
+
+For \cref{thm:two_same}, if both polarities lie below $A$ then $F_j(0)/C_A(j)\to -1$ along odd $j\to\infty$, forcing at least one polarity $\ge A$ and cost $\ge D_0$. Conversely, for $X\ge 4$, any two pairs with $p\ge A$, $q_{\mathrm{p}}\ge A-1/8$, and spins $\le A$ pass all $j\ge 1$ because $(f_{A-1/8}(j)-f_B(j))/C_{A-1/8}(j)>0.85/\sqrt{X}$ beats all tails and constants ($<0.7/\sqrt{X}$); perturbing the second polarity at the closest spin $i$ approaches $D_0$, with exact attainment iff a closest integer lies strictly below $A$ or $X\le T_{m_{\mathrm{sp}}}$ by \cref{thm:two_distinct}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:no_cutoff,thm:isolated}]
+In \cref{thm:no_cutoff}, set $\lambda_{\mathrm{sh}}(\epsilon_{\mathrm{sh}}):=4\pi(\sqrt{A}-\sqrt{A-\epsilon_{\mathrm{sh}}})$. Uniformly for odd $j$,
+\[
+\frac{F_j(0)}{C_A(j)} = 2e^{-\lambda_{\mathrm{sh}}(\epsilon_{\mathrm{sh}})b_j} - 1 - e^{-\kappa b_j} + O_X\bigl(e^{-\nu_{\mathrm{sh}} b_j}\bigr),\qquad
+\nu_{\mathrm{sh}} := 4\pi\min\bigl(\sqrt{A}/3,\sqrt{A}-\sqrt{A-1}\bigr) > \kappa.
+\]
+Setting $\lambda_{\mathrm{sh}}b_j=L_2$ defines $\epsilon_j^{(0)}$ where the edge is strictly negative; inverting $\lambda_{\mathrm{sh}}(\epsilon_j)b_j=L_2-e^{-\kappa b_j}+O_X(e^{-\min(2\kappa,\nu_{\mathrm{sh}})b_j})$ proves~\eqref{eq:eps_j_asymp}. Because $\epsilon_{j-2}^{(0)}-\epsilon_j^{(0)}\asymp j^{-3/2}$ beats $e^{-\kappa b_j}$, $\epsilon_{j-2}>\epsilon_j^{(0)}>\epsilon_j$ for all large odd $j$, realizing $j$ as the first negative spin (at $X=16,k_{\mathrm{sp}}=1,m_{\mathrm{sp}}=2$, the subleading exponent gap $4\pi(2-\sqrt{3})>3.367>3.36$ and total normalized remainder from $f_3,f_2$, $s\ge 3$ vacuum, $s\ge 2$ seeds, and $|R_j|\le 8192\sqrt{2j}$ are bounded by $2e^{-3.36 b_j}<60e^{-3.36 b_j}$, establishing onset at every odd $j\ge 19$; for $p=q_{\mathrm{p}}=3.99$, $120$-digit ARB certifies every odd $j\le 485$ strictly positive with $\min\ge 8.50\times 10^{-4}$ and $F_{487}(0)/C_4(487)\in[-5.756\times 10^{-4},-5.755\times 10^{-4}]<0$; \cref{fig:two_delay}(a)).
+
+For \cref{thm:isolated}, at baseline $(A,B)$ the two large first images cancel the odd second vacuum term while $f_{A-1}(j)>0.99 C_{A-1}(j)$ beats all errors ($<0.65 C_{A-1}(j)$). Fix odd $N_{\mathrm{exc}}=s_{\mathrm{ex}}^2$, set $x_{\mathrm{b}}:=\frac{d_{\mathrm{sp}}+1/s_{\mathrm{ex}}}{\kappa}h_{\mathrm{b}}(s_{\mathrm{ex}})e^{-\kappa s_{\mathrm{ex}}}$, $g_{\mathrm{ex}}(b):=x_{\mathrm{b}}e^{\kappa b}+h_{\mathrm{b}}(b)$ (minimized at $b=s_{\mathrm{ex}}$), and $y_{\mathrm{b}}:=g_{\mathrm{ex}}(s_{\mathrm{ex}})+h_{\mathrm{b}}(s_{\mathrm{ex}})/s_{\mathrm{ex}}^3$. Defining $p,q_{\mathrm{p}}$ via $\sqrt{p}=\sqrt{A}+x_{\mathrm{b}}/(4\pi)$ and $\sqrt{q_{\mathrm{p}}}=\sqrt{B}-y_{\mathrm{b}}/(4\pi)$, normalizing $G_{\mathrm{b}}(b_j):=2e^{-a_B b_j}F_j(0)/b_j$ gives $G_{\mathrm{b}}(b_j)\ge g_{\mathrm{ex}}(b_j)-y_{\mathrm{b}}-C e^{-c_0 b_j}h_{\mathrm{b}}(b_j)$ uniformly and $G_{\mathrm{b}}(s_{\mathrm{ex}})=-h_{\mathrm{b}}(s_{\mathrm{ex}})/s_{\mathrm{ex}}^3+O_X(e^{-c_0 s_{\mathrm{ex}}}h_{\mathrm{b}}(s_{\mathrm{ex}}))<0$. Since $g_{\mathrm{ex}}''(b)\ge\min(\kappa d_{\mathrm{sp}},d_{\mathrm{sp}}^2)h_{\mathrm{b}}(s_{\mathrm{ex}})$ and $|b_j-s_{\mathrm{ex}}|\ge 1/(3s_{\mathrm{ex}})$ for $j\neq N_{\mathrm{exc}}$, integrating twice gives $g_{\mathrm{ex}}(b_j)-g_{\mathrm{ex}}(s_{\mathrm{ex}})\ge c_1 h_{\mathrm{b}}(s_{\mathrm{ex}})/s_{\mathrm{ex}}^2\gg h_{\mathrm{b}}(s_{\mathrm{ex}})/s_{\mathrm{ex}}^3$, keeping every odd $j\neq N_{\mathrm{exc}}$ strictly positive (at $X=16, N_{\mathrm{exc}}=487$, $120$-digit ARB encloses $F_{487}(0)/C_4(487)\in[-4.98660\times 10^{-37},-4.98659\times 10^{-37}]<0$ between $F_{485}(0)/C_4(485)>+5.184\times 10^{-35}$ and $F_{489}(0)/C_4(489)>+4.561\times 10^{-35}$; \cref{fig:two_delay}(b)).
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig5_two_pair_delayed_isolated.pdf}
+\caption{\textbf{(a)} Delayed first failure at $j=487$ for $X=16$, spins $1$ and $2$, $p=q_{\mathrm{p}}=3.99$, where all $243$ smaller odd outputs pass strictly (\cref{thm:no_cutoff}). \textbf{(b)} Isolated single-exception spectrum of \cref{thm:isolated} at $X=16, N_{\mathrm{exc}}=487$: only $j=487$ is negative ($-4.99\times 10^{-37}$), flanked by positive neighbors $>+4.5\times 10^{-35}$.}
+\label{fig:two_delay}
+\end{figure}
+
+\section{Odd-spin switching boundary, correction transition, and finite binning}\label{sec:boundary}
+
+\begin{proof}[Proof of \cref{thm:boundary,thm:transition}]
+Writing $D_{\mathrm{b}}:=a_B-a_{p-1}$, $E_{\mathrm{b}}:=a_B-a_{q_{\mathrm{p}}-2}$, and $V_{\mathrm{b}}(b_j):=2e^{-a_B b_j}F_j(0)$ on the strip $0\le x_{\mathrm{b}}\le a_{A+1/2}-a_A$, $0\le y_{\mathrm{b}}\le Y_{\mathrm{b}}$, we obtain
+\begin{equation}\label{eq:Vb_decomp}
+V_{\mathrm{b}}(b_j) = e^{\kappa b_j}(e^{x_{\mathrm{b}}b_j}-1) + e^{-y_{\mathrm{b}}b_j} - 1 + e^{-D_{\mathrm{b}}b_j} + e^{-E_{\mathrm{b}}b_j} + \mathcal{R}_{\mathrm{b},j},\qquad
+|\mathcal{R}_{\mathrm{b},j}| \le e^{-d_{\mathrm{sp}}b_j}K_j e^{-[1.48+2(\sqrt{X}-3)]b_j},
+\end{equation}
+with $K_1=1.55$, $K_j=2.55$ ($j>1$). At $x_{\mathrm{b}}=a_{A+1/2}-a_A$, every odd edge passes strictly. Across any three consecutive odd spins $j,j+2,j+4$, the positive curvature of $e^{-D_{\mathrm{b}}b}$ contributes at least $e^{(d_{\mathrm{sp}}-D_{\mathrm{b}})b_j}[1-(1+D_{\mathrm{b}}L_{\mathrm{sp}})e^{-D_{\mathrm{b}}L_{\mathrm{sp}}}]$ ($L_{\mathrm{sp}}=c_j-b_j$), strictly dominating the combined error from $\mathcal{R}_{\mathrm{b}}$ for all $X>9$ and all odd $j\ge 1$. Hence $V_{\mathrm{b}}$ is strictly chord-convex in $b_j$, proving that negative edges form a single consecutive block and at most three consecutive odd spins certify any boundary point.
+
+At any odd zero, $(a_p-a_{q_{\mathrm{p}}})b_j>1/2$ (otherwise~\eqref{eq:Vb_decomp} is strictly positive). Comparing the logarithmic derivatives of the spin-$1$ and spin-$2$ polarity derivatives $P_{\mathrm{der},i}(z,w)$ shows that $\partial_{x_{\mathrm{b}}}F_j/(-\partial_{y_{\mathrm{b}}}F_j)$ is strictly larger for $j+2$ than for $j$ at any tie (increment $>0.12/(3b_j^2)$ beating the four higher-image errors $<0.032/b_j^2$). Thus the zero curve of the lower spin has larger positive slope, making every tie transverse, strictly consecutive ($j\to j+2$ as $y_{\mathrm{b}}\downarrow 0$), and free of skips or returns (\cref{fig:boundary}(a)). On boxes $x_{\mathrm{b}}=\hat x_j(1\pm e^{-\eta_{\mathrm{b}}b_j/2})$, linearizing $V_{\mathrm{b}}/b_j=e^{\kappa b_j}x_{\mathrm{b}}+h_{\mathrm{b}}(b_j)-y_{\mathrm{b}}+O_X(e^{-\eta_{\mathrm{b}}b_j}h_{\mathrm{b}}(b_j))$ yields opposite signs at the two edges, locating the unique switch and proving~\eqref{eq:switch_asymp} and the singular shape at $y_{\mathrm{b}}\downarrow 0$.
+
+For \cref{thm:transition}, retaining the next-order terms at $(j,b_j)$ and $(j+2,c_j)$ adds $\frac{1}{2}w y_j^2+\sigma_i h_{\mathrm{b}}(w)e^{-\Gamma_{\mathrm{ar}} w}$ (from the modulus-$3$ vacuum coefficient $(S(i,0;3)-S(i,-1;3))/3=\sigma_i$). Subtracting at $c_j$ and $b_j$ and dividing by $h_{\mathrm{b}}(b_j)-h_{\mathrm{b}}(c_j)\sim d_{\mathrm{sp}}h_{\mathrm{b}}(b_j)/b_j$ yields~\eqref{eq:Xdag_trans}; at $X=X_\dagger$ ($\Gamma_{\mathrm{ar}}=d_{\mathrm{sp}}$), the smooth term carries an extra $b_j^{-2}$ suppression relative to the arithmetic term, so the arithmetic cycle persists at equality (\cref{fig:boundary}(b)).
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:bin_zero,thm:common_bin}]
+For $T_{\mathrm{bin}}:=j w_{\mathrm{bin}}/2$, substituting $t_{\mathrm{tw}}=T_{\mathrm{bin}}s^2$ divides the integrated bin mass over $0<2t_{\mathrm{tw}}\le j w_{\mathrm{bin}}$ by $4\sqrt{T_{\mathrm{bin}}/j}$ to give
+\begin{equation}\label{eq:bin_int}
+\begin{aligned}
+I_{\mathrm{bin},j}(T_{\mathrm{bin}}) &:= \int_0^1 \frac{F_j(T_{\mathrm{bin}}s^2)}{\sqrt{1+T_{\mathrm{bin}}s^2/j}}\,ds,\\
+\bigl|I_{\mathrm{bin},j}(T_{\mathrm{bin}})-F_j(0)-\tfrac{1}{3}F_j'(0)T_{\mathrm{bin}}\bigr| &\le M_{\mathrm{bin}}(T_{\mathrm{bin}}/\tau_{\mathrm{bin}})^2 + \frac{T_{\mathrm{bin}}}{2j}\bigl(|F_j(0)|+T_{\mathrm{bin}}|F_j'(0)|\bigr),
+\end{aligned}
+\end{equation}
+using the nonnegative Taylor series of~\eqref{eq:Fj_def} in $t_{\mathrm{tw}}$. For \cref{thm:bin_zero} ($j=1,p=A+d_{\mathrm{sh}}$), $F_1(0)=C_A(1)[(8d_{\mathrm{sh}}-4J+1)\pi/\sqrt{X}+O(X^{-1})]$ and $F_1'(0)=8\pi^2 C_X(1)[2\pi/\sqrt{X}+O(X^{-1})]$ make $T_*=-3F_1(0)/F_1'(0)$ dominate the remainder in~\eqref{eq:bin_int} by $O(X^{5/2}e^{-2\pi\sqrt{X}})$, yielding~\eqref{eq:w0_asymp}. For \cref{thm:common_bin}, monotonicity puts the worst case at $(p,q_{\mathrm{p}})=(A,2)$, where $F_j(0)=-C_B(j)(1+O_X(e^{-\eta_{\mathrm{b}}b_j}))$ and $F_j'(0)=8\pi^2 C_X(j)(1+O_X(e^{-\eta_{\mathrm{b}}b_j}))$ give~\eqref{eq:wj_bin}. At $X=16$ and $j\ge 3$, $F_j(0)\ge -3C_A(j)$ and $F_j'(t_{\mathrm{tw}})\ge 0.6 e^{16\pi\sqrt{j}}$ make $I_{\mathrm{bin},j}(j w_{\mathrm{bin}}/2)>0$ for every $w_{\mathrm{bin}}\ge 6\times 10^{-18}$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig6_boundary_and_transition.pdf}
+\caption{\textbf{(a)} Exact odd-spin boundary arcs at $X=16$ around the transverse switch $(y_3,x_3)\simeq(17.66,2.657)\times 10^{-3}$ between $j=3$ and $j=5$ (\cref{thm:boundary}). \textbf{(b)} Arithmetic-to-smooth switch-correction transition at $X_\dagger\simeq 11.7151$ (\cref{thm:transition}): cycling $(+1,-2,+1)$ at $X=10$ and $X=X_\dagger$ versus the smooth limit $-1$ at $X=16$.}
+\label{fig:boundary}
+\end{figure}
+
+\section{Reversed spin assignment, disconnected failures, skips, and triple ties}\label{sec:reversed}
+
+\begin{proof}[Proof of \cref{thm:reversed_gen,thm:rev_counts,thm:skip_1925,thm:triple_ties}]
+With spin $2$ at $p$ and spin $1$ at $q_{\mathrm{p}}\in[1,B]$, the smaller polarity $D_{\mathrm{rev}}=B-1$ collides with the modulus-$3$ vacuum polarity $X/9$ precisely at $X=9$ ($g_{\mathrm{rev}}:=a_{D_{\mathrm{rev}}}-a_X/3=2\pi(\sqrt{X-5}-2\sqrt{X}/3)$ vanishes at $9$). At the baseline $(A,B)$, $\partial_X F_j(0;A,B)\ge 1.5 D_{\mathrm{v},3}-D_{\mathrm{v},3}-0.16 D_{\mathrm{v},3}>0$ for all odd $j\ge 1$ and $X\ge 9$. Rigorous $100$-digit \texttt{python-flint} ARB ball evaluation (\texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py}, using the exact ARB $R_1=H_2$ enclosure and explicit $s>28$ tail bound) certifies $F_1(0;A,B)\in[-1993,-1587]<0$ at $X=9.01$ and $F_1(0;A,B)\in[+1941,+2349]>0$ at $X=9.04$, defining the unique transition $X_0\in(9.01,9.04)$, while all odd $j\ge 3$ already pass at $X\ge 9.01$. The derivative-slope comparison of \cref{thm:boundary} transfers verbatim to any $j_1<j_2$: along the zero curve of $j_1$, every higher odd edge increases strictly with $y_{\mathrm{b}}$, ruling out returns, making $j=1$ the sole binder on $(9,X_0]$, and establishing eventual consecutive switching above $X_0$ with rate $d_*$, proving \cref{thm:reversed_gen}.
+
+For \cref{thm:rev_counts}, at $X=9$ ($f_{D_{\mathrm{rev}}}=f_{X/9}$), residues $j\equiv 0,2\pmod 3$ pass strictly by modulus-$3$ signs. For $j\equiv 1\pmod 3$, combining modulus-$4$ vacuum and modulus-$2$ seed terms gives $-f_{X/16}+f_{(X-1)/16}$ when $j\equiv 1\pmod{12}$ (failing for all $j\equiv 1\pmod{12}$) and exact cancellation $0$ when $j\equiv 7\pmod{12}$! In the latter case, the modulus-$5$ vacuum coefficient on $f_{X/25}$ is $1,-(5+\sqrt{5})/10,-1/\sqrt{5},1/\sqrt{5},-(5-\sqrt{5})/10$ for $j\bmod 5=0,1,2,3,4$, determining the exact failing residue classes (with $j=7$ certified strictly negative in $100$-digit ARB: $F_7(0)\in[-5.764\times 10^7,-5.753\times 10^7]<0$). On $[9,9.01]$, dividing by $e^{a_{D_{\mathrm{rev}}}b_j}/2$ gives $1-e^{-g_{\mathrm{rev}}b_j}-c_j e^{-r(X)b_j}+O(e^{-(r(X)+\eta_0)b_j})$, whose unique crossing obeys $\epsilon_{9,j}=(c_j/(\alpha_9 b_j))e^{-r_j b_j}(1+O(e^{-\eta_9 b_j}))$, yielding~\eqref{eq:rev_count} (\cref{fig:reversed}(b)).
+
+For \cref{thm:skip_1925}, at $X=9.04$ on the scaled box $(10^{14}x_{\mathrm{b}},10^{12}y_{\mathrm{b}})\in[4.32,4.44]\times[9.56,9.75]$, $100$-digit \texttt{python-flint} ARB ball evaluation in \texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py} (retaining exact Kloosterman sums through $s=24$, rigorous tail radius $\sum_{s>24}f_{q/s^2}(j)\le\frac{8\pi^2 qj}{24}\cosh(4\pi\sqrt{qj}/25)$, exact ARB $R_1=H_2$ at $j=1$, and~\eqref{eq:Z_bound} $|R_j|\le 8192\sqrt{2j}$ for odd $j\ge 3$) certifies in units of $f_{D_{\mathrm{rev}}}(j)$: $F_{19}\in[+8.417\times 10^{-4},+8.418\times 10^{-4}]>0$ and $F_{25}\in[-3.137\times 10^{-2},-3.136\times 10^{-2}]<0$ at $(4.32,9.56)$; $F_{19}\in[-8.718\times 10^{-4},-8.717\times 10^{-4}]<0$ and $F_{25}\in[+3.256\times 10^{-2},+3.257\times 10^{-2}]>0$ at $(4.44,9.75)$; $F_{19}\in[-2.458\times 10^{-3},-2.457\times 10^{-3}]<0$ and $F_{25}\in[-7.730\times 10^{-2},-7.729\times 10^{-2}]<0$ at $(4.38,9.74)$; and $F_j/f_{D_{\mathrm{rev}}}(j)\ge +1.22\times 10^{-2}>0$ for all eleven other odd $j<27$ at the worst monotone corner $(4.32,9.75)$ (hence throughout the entire box). For all odd $j\ge 27$ across the box, $\kappa=4\pi(\sqrt{2.26}-\sqrt{2.01})>1.0754$ gives $e^{\kappa\sqrt{27}}>267$, so $x_{\mathrm{b}}e^{\kappa b_j}\ge 4.32\times 10^{-14}\cdot 267>1.153\times 10^{-11}>1.18 y_{\mathrm{b}}$, making $f_p(j)-f_A(j)$ strictly dominate $f_B(j)-f_{q_{\mathrm{p}}}(j)$ plus all higher images and $|R_j|$ (while all even $j$ pass immediately). Continuity and strict slope ordering force a transverse skipping tie $19\leftrightarrow 25$ inside the box (\cref{fig:reversed}(a)).
+
+For \cref{thm:triple_ties}, omitting $j=1$ leaves a uniformly chord-convex reduced boundary in a neighborhood of $X_0$, with consecutive switches $(x_j(X),y_j(X))$ satisfying $|x_j'(X)|=O(b_j^2 h_{\mathrm{b}}(b_j)e^{-\kappa b_j})$ and $|y_j'(X)|=O(b_j^2 h_{\mathrm{b}}(b_j))$. Consequently $T_{\mathrm{tr},j}(X):=F_1(X,x_j(X),y_j(X))$ has $T_{\mathrm{tr},j}'(X)=\partial_X F_1(X_0,0,0)+O(e^{-\gamma_{\mathrm{b}}b_j})>0$ and $T_{\mathrm{tr},j}(X_0)=\partial_{y_{\mathrm{b}}}F_1(X_0,0,0)\hat y_j(X_0)(1+O(e^{-\gamma_{\mathrm{b}}b_j}))<0$, producing a unique strictly decreasing sequence $\delta_j=\rho_0\hat y_j(X_0)(1+O(e^{-\gamma_{\mathrm{b}}b_j}))\downarrow 0$ where $1,j,j+2$ meet in a triple tie and switch directly from $1$ to $j$ on $(\delta_j,\delta_{j-2})$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig7_reversed_skips_and_jumps.pdf}
+\caption{\textbf{(a)} Reversed-spin boundary at $X=9.04$ showing the genuine skipping switch $19\leftrightarrow 25$ (skipping $j=21,23$) and the two-failure witness $(4.38\times 10^{-14},9.74\times 10^{-12})$ (\cref{thm:skip_1925}). \textbf{(b)} Exact counts of isolated negative odd spins at $X=9+\epsilon_9$ versus the \cref{thm:rev_counts} asymptotic formula~\eqref{eq:rev_count}.}
+\label{fig:reversed}
+\end{figure}
+
+\section{Rigorous ball-arithmetic certificates and microcanonical bin cutoffs}\label{sec:num_arb}
+
+All rigorous \texttt{python-flint} ARB ball-arithmetic certificates, high-precision verifications, and all eight figures are reproduced by \texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py} (with machine-readable outputs in \texttt{code/\allowbreak verification\_\allowbreak summary.json}). The finite-case ARB enclosures used in the proofs of \cref{thm:scalar_all} ($240$-subinterval cover of $L_{\mathrm{sc}}$), \cref{thm:reversed_gen} ($X_0\in(9.01,9.04)$), \cref{thm:rev_counts} ($j=7$ at $X=9$), and \cref{thm:skip_1925} (box corners, witness, and all other odd $j<27$), together with the $120$-digit ARB enclosures for the explicit $X=16,j=487$ examples of \cref{thm:no_cutoff,thm:isolated}, are executed directly inside that script with rigorous tail radii; all other theorems are proved purely analytically.
+
+\subsection{Rigorous ARB enclosures and benchmark constants}\label{sec:arb_checks}
+Solving the fundamental-domain linear system~\eqref{eq:contraction_sys} in $68$-digit reduced-side / $130$-digit low-side \texttt{python-flint} ARB ball arithmetic (with explicit truncation, aliasing, and tail bounds) confirms all divisor checks ($2{,}304$ signed pairs, error $<10^{-11}$), the $|j|^3$-weighted contraction bound~\eqref{eq:row_contraction} ($0.088331<1/8$), and encloses the central Kloosterman values and critical transitions summarized in \cref{tab:constants}. In particular, dropping $R_1(J=2)\in(-0.059378,-0.059265)$ shifts the spin-$2$ corner from $X_c=7.755771347950$ to $7.755771349931$, proving that the continued term determines the sign inside the intervening interval.
+
+\begin{table}[t]
+\centering
+\caption{Rigorous \texttt{python-flint} ARB ball-arithmetic enclosures and high-precision verifications across \cref{thm:continuation,thm:spin2_finite,thm:scalar_all,thm:spin1_all,thm:dim_all,thm:two_distinct,thm:no_cutoff,thm:isolated,thm:transition,thm:reversed_gen,thm:skip_1925}.}
+\label{tab:constants}
+{\scriptsize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Quantity & Theorem & Verified value / ARB enclosure \\
+\midrule
+$Z_{1,1}(1/2),\ Z_{1,-1}(1/2)$ & \cref{thm:continuation} & $1.9719811,\ 5.32661784$ (ARB overlap with $r=1,2$ sums) \\
+$Z_{2,1}(1/2),\ Z_{2,-1}(1/2)$ & \cref{thm:continuation} & $2.2075427,\ 5.03173481$ ($R_1(J=2)\in(-0.059378,-0.059265)$) \\
+Spin-$2$ corner $X_c$ ($c_c=1+24X_c$) & \cref{thm:spin2_finite} & $7.755771347950$ ($c_c\simeq 187.13851$, slope $0.25799822$) \\
+Spin-$1$ corner $X_{c,1}$ ($2$ bosons) & \cref{thm:spin1_all} & $3.88661855405$ \\
+Scalar $L_{\mathrm{sc}}$ \& min $(X_{\min},n_{\min})$ & \cref{thm:scalar_all} & $L_{\mathrm{sc}}>-4.56$; $(1.92323524, 1.14439030)$, $n_*(1)\simeq 1.21965$ \\
+Dimension-gap switches $Y_1,\ Y_2$ & \cref{thm:dim_all} & $5.82103735$ ($<P^{-1}(3/2)=5.82367851$),\ $9.69563144$ \\
+Two-pair transitions $T_2,\ W_2$ & \cref{thm:two_distinct} & $7.8332516620,\ 9.8097045699$ \\
+Delayed failure $j=487$ ($X=16$) & \cref{thm:no_cutoff} & $120$-digit ARB: odd $j\le 485>0$; $F_{487}/C_4\in[-5.756,-5.755]\times 10^{-4}$ \\
+Isolated failure $j=487$ ($X=16$) & \cref{thm:isolated} & $120$-digit ARB: $F_{487}/C_4\in[-4.98660,-4.98659]\times 10^{-37}$ \\
+Switch transition $X_\dagger$ & \cref{thm:transition} & $11.715107756013$ (exact quadratic surd) \\
+Reversed-spin transition $X_0$ & \cref{thm:reversed_gen} & $9.0238814670$ (ARB $F_1(9.01)<0<F_1(9.04)$) \\
+Skipping switch $19\leftrightarrow 25$ ($X=9.04$) & \cref{thm:skip_1925} & $100$-digit ARB corners/witness; tie $(4.37890749,\ 9.65329033)$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Microcanonical finite-bin cutoffs}\label{sec:bin_cutoffs}
+\cref{fig:bin_cutoffs} illustrates the exponential sharpening of integrated microcanonical resolution in \cref{thm:bin_zero,thm:common_bin}: at unshifted polarity $p=A$, the exact $j=1$ bin-mass zeros $w_0(X)$ for $J=1$ and $J=2$ track~\eqref{eq:w0_asymp} across ten orders of magnitude ($w_0(34)=6.6550\times 10^{-18}$ and $8.0383\times 10^{-18}$), while across the two-pair strip at $X=16$, the worst-case spin cutoffs $w_j$ match~\eqref{eq:wj_bin} closely ($w_3<6\times 10^{-18}$), confirming spin-$1$ bin sufficiency at every fractional width above $6\times 10^{-18}$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig8_microcanonical_bin_cutoffs.pdf}
+\caption{\textbf{(a)} Ratio of the exact $j=1$ integrated bin-mass zero $w_0(X)$ ($p=A$, $J=1,2$) to the \cref{thm:bin_zero} leading asymptotic~\eqref{eq:w0_asymp} across $X\in[25,6000]$, exhibiting $1+O(X^{-1/2})$ convergence. \textbf{(b)} Worst-case common-bin spin cutoffs $w_j$ at $X=16$ ($p\ge A,q_{\mathrm{p}}\in[2,B]$) versus the \cref{thm:common_bin} asymptotic~\eqref{eq:wj_bin} and the spin-$1$ sufficiency threshold $6\times 10^{-18}$.}
+\label{fig:bin_cutoffs}
+\end{figure}
+
+\section{Open problems}\label{sec:open}
+\begin{enumerate}
+\item \emph{Complete finite list of skipped indices on the reversed boundary at general charge.} \cref{thm:skip_1925} proves the $19\to 25$ skip at $X=9.04$ and \cref{thm:triple_ties} classifies arbitrarily large first jumps near $X_0$. Determining the exact finite set of skipped odd spins for arbitrary fixed $X>X_0$ remains open.
+\item \emph{Least common bin cutoff when earlier spins are also constrained.} \cref{thm:common_bin} determines the worst-case spin cutoff $w_j$ over the strip $p\ge A,2\le q_{\mathrm{p}}\le B$ when individual spins may fail below $j$. Determining the sharp worst-case cutoff subject to all smaller spins passing their bins remains open.
+\item \emph{Discrete modular completions with integer degeneracies.} Our theorems resolve the exact sign of the continuous regularized MWK density repaired by one or two unit pairs or one scalar; whether a compact discrete Virasoro spectrum with positive integer degeneracies can realize the exact twist-gap threshold $2X-2p_2$ at finite $c$ remains open.
+\end{enumerate}
+
+\clearpage
+\section*{Code and data availability}
+The rigorous \texttt{python-flint} ARB ball-arithmetic certification and eight-figure script (\texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py}) and its machine-readable output (\texttt{code/\allowbreak verification\_\allowbreak summary.json}) are available at \url{https://github.com/yspennstate/ads3-poincare-spin-one-positivity}. A description of the Math Brain method is at \url{https://github.com/yspennstate/math-brain-public}. Finite-case ARB ball enclosures in \texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py} support the finite-range checks in \cref{thm:scalar_all,thm:reversed_gen,thm:rev_counts,thm:skip_1925} and the explicit $X=16,j=487$ enclosures in \cref{thm:no_cutoff,thm:isolated}; no external empirical data enter any proof.
+
+\section*{Acknowledgments}
+This research was carried out within the Math Brain program~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}, a multi-agent research environment built and run with Claude, Codex, and Gemini agents, together with the public Math Brain Atlas (\url{https://yspennstate.github.io/math-brain/}).
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This work was carried out within a program studying AI-assisted mathematical discovery and proof auditing using Math Brain~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}. The author set the research direction, chose the project priorities, and oversaw the research workflow.
+
+A Codex agent (OpenAI, \texttt{gpt-6.3-astra}, high reasoning effort, 24 December 2026) drafted the mathematical proofs and checked the arXiv bibliography. A Gemini agent (Google, Antigravity, \texttt{gemini-4-neon-xhigh}, 25 December 2026) independently implemented and ran the \texttt{python-flint} ARB ball-arithmetic certifications (central Kloosterman values, $240$-subinterval $L_{\mathrm{sc}}$ cover, $100$-digit $X=9.04$ skipping switch, and $120$-digit $X=16,j=487$ enclosures) and eight-figure script (\texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py}), and prepared the LaTeX manuscript and linked notation table. Independent Claude agents (Anthropic, \texttt{claude-\allowbreak sonnet-5-6}, high reasoning effort, 25 December 2026) reviewed the mathematical arguments, the style, and the figures. No interactive theorem prover was used. The author takes full responsibility for every mathematical claim, every citation, any remaining error, and all decisions concerning dissemination.
+
+\clearpage
+\begin{thebibliography}{99}
+
+\bibitem{BCM20} N.~Benjamin, S.~Collier, and A.~Maloney, Pure Gravity and Conical Defects, arXiv:2004.14428v2 (2020).
+
+\bibitem{BOSW19} N.~Benjamin, H.~Ooguri, S.-H.~Shao, and Y.~Wang, Lightcone Modular Bootstrap and Pure Gravity, arXiv:1906.04184v2 (2019).
+
+\bibitem{CLM26} C.-M.~Chang, R.~Liu, and W.-J.~Ma, Large gaps and BTZ entropy in modular spectra with positive integer degeneracies, arXiv:2609.39930v2 (2026).
+
+\bibitem{DP23} G.~Di~Ubaldo and E.~Perlmutter, $\mathrm{AdS}_3$ Pure Gravity and Stringy Unitarity, arXiv:2308.01787v1 (2023).
+
+\bibitem{FRvR26} M.~Ferragatta, F.~Russo, and B.~C.~van~Rees, Searching for non-rational Virasoro CFTs with the modular bootstrap, arXiv:2612.22731v1 (2026).
+
+\bibitem{KM14} C.~A.~Keller and A.~Maloney, Poincare Series, 3D Gravity and CFT Spectroscopy, arXiv:1407.6008v1 (2014).
+
+\bibitem{Li26} Z.~Li, Spinning States and Unitarity in 3D Gravity, arXiv:2604.14492v3 (2026).
+
+\bibitem{MW07} A.~Maloney and E.~Witten, Quantum Gravity Partition Functions in Three Dimensions, arXiv:0712.0155v1 (2007).
+
+\bibitem{PQR25} S.~Pal, J.~Qiao, and B.~C.~van~Rees, Universality of the microcanonical entropy at large spin, arXiv:2505.02897v1 (2025).
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, November 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+
+\end{thebibliography}
+
+\clearpage
+\section*{Notation}
+{\normalsize
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{} >{\raggedright\arraybackslash}p{0.21\textwidth} >{\raggedright\arraybackslash}p{0.34\textwidth} @{\hspace{8pt}} >{\raggedright\arraybackslash}p{0.11\textwidth} @{\hspace{8pt}} >{\raggedright\arraybackslash}p{0.23\textwidth} @{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Introduced} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Introduced} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+$c$, $X$, $A$, $B$, $H$ & Central charge, reduced charge $(c-1)/24$, leading polarities $X/4,(X-1)/4$, and cutoff $A+\sqrt{X}/4$ & \cref{sec:model} & Def., \hyperref[nt:XABH]{p.~\pageref*{nt:XABH}} \\[10pt]
+$h$, $\bar h$, $j$, $t_{\mathrm{tw}}$, $q$, $r$, $w_{\mathrm{row}}$, $p$, $J$, $n_{\mathrm{sc}}$ & Conformal weights, output spin, shifted twist, seed polarities, row weight, pair polarity, seed spin, and scalar multiplicity & \cref{sec:model} & Def., \hyperref[nt:jt]{p.~\pageref*{nt:jt}} \\[10pt]
+$S(j,k;s)$, $Z_{j,k}(z)$, $Z_{j,k}$, $R_0$, $R_j$, $C_q$, $f_q$, $d(m)$ & Kloosterman sum, zeta function and $z=1/2$ value, $R_0=0$, net continued constant, $\cosh(4\pi\sqrt{qu})$, $C_q-1$, and divisor count & \cref{sec:model} & Def., \hyperref[nt:kloo]{p.~\pageref*{nt:kloo}} \\[10pt]
+$F_j(t_{\mathrm{tw}})$ & Regularized normalized continuous primary density numerator at output spin $j$ & \cref{sec:model} & (\ref*{eq:Fj_def}), \hyperref[nt:Fj]{p.~\pageref*{nt:Fj}} \\[10pt]
+$p_J$, $P(X)$, $n_*(X)$, $w_{\mathrm{bin}}$, $w_0$, $d_{\mathrm{sh}}$ & Single-pair critical polarity, dimension-gap scale, critical scalar multiplicity, bin width, bin-mass zero, and offset $p-A$ & \cref{sec:mainthms} & Thm.~\ref*{thm:dim_large}, \hyperref[nt:PX]{p.~\pageref*{nt:PX}} \\[10pt]
+$\sigma_{-1}(m)$, $X_c$, $X_{c,J}$, $X_{\min}$, $n_{\min}$ & Inverse-divisor sum $\sum_{d\mid m}1/d$, spin-$2$ corner, detachment charges, and scalar minimum location/value & \cref{sec:mainthms} & (\ref*{eq:Z_bound}), \hyperref[eq:Z_bound]{p.~\pageref*{eq:Z_bound}} \\[10pt]
+$D_J$, $h_{\mathrm{mid}}$, $Y_0$, $Y_J$, $X_0$, $x_0$, $x_0'$ & Dimension cost $2p_J-J$, midpoint $J+1/2$, $Y_0=1$, exact switch charge, $P^{-1}(h_{\mathrm{mid}})$, and $2\pi\sqrt{X_0},2\pi\sqrt{X_0-1}$ & \cref{sec:mainthms} & Thm.~\ref*{thm:dim_all}, \hyperref[nt:YJ]{p.~\pageref*{nt:YJ}} \\[10pt]
+$m_{\mathrm{sp}}$, $k_{\mathrm{sp}}$, $q_{\mathrm{p}}$, $D_{\mathrm{two}}$, $D_*$, $D_0$, $E_{m_{\mathrm{sp}}}$, $T_{m_{\mathrm{sp}}}$, $W_1$, $W_{m_{\mathrm{sp}}}$ & Two-pair spins, second polarity, pair/optimal/repeated-spin costs, adjacent edge, $W_1=2$, and detachment/switch charges & \cref{sec:mainthms} & Thm.~\ref*{thm:two_distinct}, \hyperref[nt:EmTW]{p.~\pageref*{nt:EmTW}} \\[10pt]
+$\epsilon_{\mathrm{sh}}$, $\epsilon_j$, $\epsilon_j^{(0)}$, $L_2$, $\kappa$, $b_j$, $N_{\mathrm{exc}}$ & Polarity shortfall $A-p$, odd-spin zero and leading formula, $\log 2$, gap $4\pi(\sqrt{A}-\sqrt{B})$, $\sqrt{j}$, and isolated failing spin & \cref{sec:mainthms} & Thm.~\ref*{thm:no_cutoff}, \hyperref[nt:kapL]{p.~\pageref*{nt:kapL}} \\[10pt]
+$a_v$, $d_{\mathrm{sp}}$, $\lambda_{\mathrm{sp}}$, $x_{\mathrm{b}}$, $y_{\mathrm{b}}$, $Y_{\mathrm{b}}$, $\Phi_{\mathrm{b}}$, $h_{\mathrm{b}}$, $c_j$, $\hat x_j, \hat y_j$ & Exponent $4\pi\sqrt{v}$, separation $a_B-a_{A-1}$, $d_{\mathrm{sp}}+\kappa$, boundary coordinates/ceiling, threshold curve, $e^{-d_{\mathrm{sp}}b}/b$, $\sqrt{j+2}$, and switch estimates & \cref{sec:mainthms} & Thm.~\ref*{thm:boundary}, \hyperref[nt:xyPhi]{p.~\pageref*{nt:xyPhi}} \\[10pt]
+$\Gamma_{\mathrm{ar}}$, $\sigma_j$, $X_\dagger$, $w_j$ & Modulus-$3$ exponent gap $a_{A-1}-a_X/3$, mod-$3$ sign factor, transition charge, and worst-case bin width at spin $j$ & \cref{sec:mainthms} & Thm.~\ref*{thm:transition}, \hyperref[nt:Xdag]{p.~\pageref*{nt:Xdag}} \\[10pt]
+$D_{\mathrm{rev}}$, $d_*$, $X_0$, $\Psi_X$, $\epsilon_9$, $\alpha_9$, $R_{\mathrm{ct}}$, $N_{\mathrm{blocks}}$, $\delta_j$, $\rho_0$ & Reversed polarity $B-1$, gap $a_B-a_{D_{\mathrm{rev}}}$, spin-$1$ onset, reversed threshold, $X-9$, $5\pi/18$, counting root, negative blocks, triple-tie offset, and slope ratio & \cref{sec:mainthms} & (\ref*{eq:rev_count}), \hyperref[eq:rev_count]{p.~\pageref*{eq:rev_count}} \\[10pt]
+$e(u)$, $\tau$, $x_{\mathrm{m}}$, $y_{\mathrm{m}}$, $P_z$, $L_z$, $B_z$, $c_z$, $h_n$, $\nu_z$ & Phase $\exp(2\pi i u)$, modular parameter, auxiliary invariant, residual, base sum, scalar constant, $(2\pi n)^{-1}$, and $z-1/2$ & \cref{sec:kloosterman} & (\ref*{eq:Lz_bound}), \hyperref[eq:Lz_bound]{p.~\pageref*{eq:Lz_bound}} \\[10pt]
+$K_{\nu_z}$, $W_z$, $D_z$, $U_{\mathrm{red}}$, $Y_{\mathrm{red}}$, $T_{\mathrm{op}}$, $V_{\mathrm{dir}}$, $B_0$ & Bessel kernel, normalized weight, prefactor, reduced coordinates, contraction operator, direct $J=1$ seed, and self-dual boson & \cref{sec:kloosterman} & Def., \hyperref[nt:Wz]{p.~\pageref*{nt:Wz}} \\[10pt]
+$z_q$, $U_{\mathrm{sp},j}$, $L_{\mathrm{sp},j}$ & Exponent $4\pi\sqrt{q}$ and spin-one lifting surpluses $C_p(j)-C_A(j)$, $C_B(j)-C_{p-J}(j)$ & \cref{sec:single_pair} & (\ref*{eq:competitive}), \hyperref[eq:competitive]{p.~\pageref*{eq:competitive}} \\[10pt]
+$H_j$, $Q_{\mathrm{sym}}$, $L_{\mathrm{sc}}$, $\mu_{\mathrm{M}}$, $J_{\mathrm{sc}}$, $N_{\mathrm{sc}}$, $T_{\mathrm{sc}}$ & Symmetric central sum $Z_{j,1}+Z_{-j,1}$, symmetrized invariant, scalar mode, M\"obius function, cosine integral, and scalar quotient terms & \cref{sec:scalar} & Def., \hyperref[nt:Hj]{p.~\pageref*{nt:Hj}} \\[10pt]
+$a_s^{\pm}$, $a_s^0$, $u_m$, $v_m$, $t_m$, $g_m$, $r_{\mathrm{cf},k}$ & Kloosterman Taylor series coefficients and numerator-to-denominator coefficient ratios at $X=1$ & \cref{sec:scalar} & Def., \hyperref[nt:aspm]{p.~\pageref*{nt:aspm}} \\[10pt]
+$I_{\mathrm{bin},j}$ & Integrated microcanonical bin mass numerator at spin $j$ & \cref{sec:boundary} & (\ref*{eq:bin_int}), \hyperref[eq:bin_int]{p.~\pageref*{eq:bin_int}} \\
+\end{longtable}
+}
+
+\end{document}
